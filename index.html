@@ -1,0 +1,3052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pursat Journey — Unit 7B: Transport & Adverbs of Frequency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Great+Vibes&family=Kantumruy+Pro:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN TOKENS & RESET — "A Journey Across Pursat"
+   ========================================================================== */
+:root {
+  --orange: #FF8A1F;
+  --orange-dark: #D96B08;
+  --green: #2E8B57;
+  --green-dark: #1F683E;
+  --blue: #1B6CA8;
+  --blue-dark: #124E7B;
+  --bg: #F5F7FA;
+  --ink: #17233C;
+  --ink-soft: #4A5873;
+  --gold: #FFC531;
+  --gold-dark: #D19A08;
+  --red: #E04F5F;
+  --red-dark: #B53342;
+  --white: #FFFFFF;
+  --card-border: #DCE3EE;
+  --font-title: 'Baloo 2', 'Kantumruy Pro', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Kantumruy Pro', system-ui, sans-serif;
+  --font-kh: 'Kantumruy Pro', 'Khmer OS', 'Khmer OS System', sans-serif;
+  --font-sig: 'Great Vibes', cursive;
+  --radius: 18px;
+  --shadow: 0 6px 18px rgba(23, 35, 60, 0.08);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.35;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+.kh { font-family: var(--font-kh); }
+h1, h2, h3 { font-family: var(--font-title); margin: 0; line-height: 1.2; }
+button, input, select { font-family: inherit; font-size: inherit; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   APP SHELL & TOP BAR
+   ========================================================================== */
+#app {
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--white);
+  border-bottom: 2px solid var(--card-border);
+  padding: 8px 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+.student-pill {
+  display: flex; flex-direction: column; min-width: 0;
+  line-height: 1.15;
+}
+.student-name {
+  font-weight: 800; font-size: 15px; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: var(--font-kh), var(--font-body);
+}
+.student-meta {
+  font-size: 12px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px;
+}
+#sync {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 2px 7px; border-radius: 99px;
+  background: #E8F4ED; color: var(--green-dark);
+}
+#sync.waiting { background: #FFF2D6; color: #9C6500; }
+#sync.error { background: #FDE8EA; color: var(--red-dark); }
+
+.icon-btn {
+  min-width: 40px; height: 40px; padding: 0 10px;
+  border-radius: 12px; border: 2px solid var(--card-border);
+  background: var(--bg); color: var(--ink);
+  font-weight: 700; font-size: 14px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+}
+.icon-btn:active { transform: translateY(2px); }
+
+/* ==========================================================================
+   TACTILE 3D BUTTONS (56px+ HEIGHT FOR ANSWERS)
+   ========================================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 54px; padding: 10px 18px;
+  border-radius: 16px; border: none; cursor: pointer;
+  font-weight: 800; font-size: 18px; text-align: center;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  user-select: none;
+}
+.btn-primary {
+  background: var(--orange); color: var(--white);
+  box-shadow: 0 5px 0 var(--orange-dark);
+}
+.btn-primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--orange-dark); }
+
+.btn-green {
+  background: var(--green); color: var(--white);
+  box-shadow: 0 5px 0 var(--green-dark);
+}
+.btn-green:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--green-dark); }
+
+.btn-blue {
+  background: var(--blue); color: var(--white);
+  box-shadow: 0 5px 0 var(--blue-dark);
+}
+.btn-blue:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--blue-dark); }
+
+.btn-gold {
+  background: var(--gold); color: var(--ink);
+  box-shadow: 0 5px 0 var(--gold-dark);
+}
+.btn-gold:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--gold-dark); }
+
+.btn-outline {
+  background: var(--white); color: var(--ink);
+  border: 2px solid var(--card-border);
+  box-shadow: 0 4px 0 var(--card-border);
+}
+.btn-outline:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--card-border); }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-sm { min-height: 44px; padding: 8px 14px; font-size: 16px; border-radius: 12px; }
+.btn-block { width: 100%; }
+
+/* Answer Choice Buttons — Strictly >= 56px tall */
+.choice-grid {
+  display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%;
+}
+.choice-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.choice-btn {
+  min-height: 58px; padding: 10px 14px;
+  border-radius: 16px; border: 2px solid var(--card-border);
+  background: var(--white); color: var(--ink);
+  box-shadow: 0 5px 0 var(--card-border);
+  font-size: 18px; font-weight: 700; text-align: left;
+  cursor: pointer; display: flex; align-items: center; gap: 10px;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.15s, border-color 0.15s;
+}
+.choice-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--card-border); }
+.choice-btn .opt-badge {
+  width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+  background: var(--bg); color: var(--blue); font-weight: 800; font-size: 15px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.choice-btn.correct {
+  background: #E6F6EC; border-color: var(--green); box-shadow: 0 4px 0 var(--green);
+  color: var(--green-dark);
+}
+.choice-btn.correct .opt-badge { background: var(--green); color: var(--white); }
+.choice-btn.wrong {
+  background: #FDECEE; border-color: var(--red); box-shadow: 0 4px 0 var(--red);
+  color: var(--red-dark);
+}
+.choice-btn.wrong .opt-badge { background: var(--red); color: var(--white); }
+.choice-btn.eliminated { opacity: 0.25; pointer-events: none; text-decoration: line-through; }
+
+/* ==========================================================================
+   VIEWS & CARDS
+   ========================================================================== */
+.screen { display: none; flex: 1; flex-direction: column; }
+.screen.active { display: flex; }
+
+.card {
+  background: var(--white);
+  border: 2px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* ==========================================================================
+   LOGIN SCREEN
+   ========================================================================== */
+.login-wrap {
+  padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  max-width: 480px; width: 100%; margin: 0 auto; flex: 1; justify-content: center;
+}
+.welcome-banner {
+  background: linear-gradient(135deg, var(--blue) 0%, #145382 65%, var(--green) 100%);
+  color: var(--white); border-radius: 22px; padding: 16px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 8px 20px rgba(27, 108, 168, 0.22);
+}
+.welcome-banner h1 { font-size: 22px; color: var(--gold); }
+.welcome-banner p { margin: 2px 0 0; font-size: 14px; opacity: 0.95; }
+
+.field-label {
+  display: block; font-weight: 800; font-size: 15px; margin-bottom: 5px; color: var(--ink);
+}
+.field-input, .field-select {
+  width: 100%; min-height: 50px; padding: 10px 14px;
+  border-radius: 14px; border: 2px solid var(--card-border);
+  background: var(--bg); color: var(--ink); font-size: 18px; font-weight: 700;
+}
+.field-input:focus, .field-select:focus {
+  outline: none; border-color: var(--blue); background: var(--white);
+}
+.code-display {
+  text-align: center; letter-spacing: 6px; font-size: 24px; font-weight: 800;
+}
+
+.keypad {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
+}
+.key-btn {
+  min-height: 48px; border-radius: 12px; border: 2px solid var(--card-border);
+  background: var(--white); color: var(--ink); font-size: 20px; font-weight: 800;
+  box-shadow: 0 3px 0 var(--card-border); cursor: pointer;
+}
+.key-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--card-border); }
+.key-btn.key-fn { background: #EEF2F7; font-size: 16px; color: var(--blue-dark); }
+
+.status-msg {
+  padding: 10px 12px; border-radius: 12px; font-size: 15px; font-weight: 700;
+  display: none;
+}
+.status-msg.show { display: block; }
+.status-msg.err { background: #FDECEE; color: var(--red-dark); border: 1.5px solid #F5B8BF; }
+.status-msg.info { background: #E7F3FC; color: var(--blue-dark); border: 1.5px solid #B5D7F2; }
+
+/* ==========================================================================
+   GECKO GUIDE
+   ========================================================================== */
+.gecko-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.gecko-avatar {
+  width: 56px; height: 56px; flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.gecko-avatar.bounce { animation: geckoBounce 0.5s ease; }
+.gecko-bubble {
+  flex: 1; background: var(--white); border: 2px solid var(--card-border);
+  border-radius: 16px; padding: 8px 12px; font-size: 15px; font-weight: 700;
+  position: relative; line-height: 1.3;
+}
+.gecko-bubble .kh-sub { display: block; font-size: 14px; color: var(--ink-soft); font-weight: 600; margin-top: 2px; }
+
+/* ==========================================================================
+   HOME MAP — "A JOURNEY ACROSS PURSAT"
+   ========================================================================== */
+.map-container {
+  padding: 14px 12px 24px;
+  background: linear-gradient(180deg, #E8F5EC 0%, #FFF7EA 35%, #E7F3FC 70%, #EEF6F0 100%);
+  flex: 1;
+}
+.map-header-card {
+  background: var(--white); border: 2px solid var(--card-border);
+  border-radius: 20px; padding: 12px 14px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  box-shadow: var(--shadow);
+}
+.orange-tally {
+  background: #FFF2E2; border: 2px solid var(--orange); color: var(--orange-dark);
+  padding: 6px 12px; border-radius: 99px; font-weight: 800; font-size: 17px;
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+}
+
+.journey-path {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 16px; padding: 10px 0 20px;
+}
+.journey-path::before {
+  content: ""; position: absolute; top: 30px; bottom: 30px; left: 50%;
+  width: 10px; transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, #CBD8E6 0, #CBD8E6 14px, transparent 14px, transparent 24px);
+  border-radius: 10px; z-index: 0;
+}
+
+.map-node {
+  position: relative; z-index: 1;
+  width: 92%; max-width: 420px;
+  background: var(--white); border: 3px solid var(--card-border);
+  border-radius: 22px; padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 6px 0 var(--card-border);
+  cursor: pointer; transition: transform 0.12s ease;
+  text-align: left;
+}
+.map-node:nth-child(even) { align-self: flex-end; margin-right: 4%; }
+.map-node:nth-child(odd) { align-self: flex-start; margin-left: 4%; }
+.map-node.center-gate { align-self: center !important; margin: 0 !important; width: 96%; max-width: 450px; }
+
+.map-node.unlocked {
+  border-color: var(--orange); box-shadow: 0 6px 0 var(--orange-dark);
+  animation: pulseBorder 2.2s infinite;
+}
+.map-node.done {
+  border-color: var(--green); box-shadow: 0 6px 0 var(--green-dark);
+  background: linear-gradient(135deg, #FFFFFF 75%, #EAF7EF 100%);
+}
+.map-node.locked {
+  background: #ECEFF4; border-color: #C9D2DF; box-shadow: 0 4px 0 #C9D2DF;
+  color: #7D899E; cursor: not-allowed; filter: grayscale(0.75);
+}
+.map-node:not(.locked):active { transform: translateY(3px); }
+
+.node-icon {
+  width: 54px; height: 54px; border-radius: 16px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #FFF3E5;
+}
+.map-node.done .node-icon { background: #E2F5E9; }
+.map-node.locked .node-icon { background: #DDE3EC; }
+.map-node.gate-node .node-icon { background: #E3F0FA; }
+.map-node.grand-node { border-color: var(--gold-dark); background: linear-gradient(135deg, #FFFDF2, #FFF3CC); }
+.map-node.grand-node.locked { background: #ECEFF4; border-color: #C9D2DF; }
+
+.node-body { flex: 1; min-width: 0; }
+.node-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--blue); letter-spacing: 0.4px; }
+.map-node.locked .node-tag { color: #7D899E; }
+.node-title { font-family: var(--font-title); font-size: 19px; font-weight: 800; line-height: 1.15; }
+.node-sub { font-size: 14px; color: var(--ink-soft); }
+.node-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.oranges-row { display: flex; gap: 2px; }
+.cert-mini-btn {
+  background: var(--gold); color: var(--ink); border: none; border-radius: 8px;
+  padding: 4px 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+
+/* ==========================================================================
+   GAMEPLAY / QUESTION STAGE (NO SCROLLING ON 360px PHONE)
+   ========================================================================== */
+.play-shell {
+  flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 10px 12px 14px; gap: 8px;
+  min-height: calc(100dvh - 58px);
+}
+.hud-bar {
+  display: flex; align-items: center; gap: 8px;
+}
+.prog-track {
+  flex: 1; height: 14px; background: #DCE3EE; border-radius: 99px; overflow: hidden;
+}
+.prog-fill {
+  height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold));
+  border-radius: 99px; transition: width 0.3s ease; width: 0%;
+}
+.hud-pill {
+  padding: 4px 10px; border-radius: 99px; font-size: 14px; font-weight: 800;
+  background: var(--white); border: 2px solid var(--card-border); white-space: nowrap;
+}
+.hud-pill.streak { background: #FFF2E0; border-color: var(--orange); color: var(--orange-dark); }
+.hud-pill.timer { background: #E6F3FC; border-color: var(--blue); color: var(--blue-dark); }
+.hud-pill.timer.low { background: #FDECEE; border-color: var(--red); color: var(--red-dark); }
+
+/* River Boat Race Bar for Level 4 */
+.boat-race-bar {
+  background: linear-gradient(90deg, #1B6CA8, #2E95D6);
+  border-radius: 12px; height: 26px; position: relative; overflow: hidden;
+  display: flex; align-items: center; padding: 0 8px;
+}
+.boat-marker {
+  position: absolute; top: 1px; transition: left 0.25s linear;
+  font-size: 18px; line-height: 24px;
+}
+
+/* Power-ups bar for Level 3 */
+.powerup-bar {
+  display: flex; gap: 8px; justify-content: center;
+}
+.pwr-btn {
+  min-height: 40px; padding: 4px 12px; border-radius: 12px;
+  border: 2px solid var(--gold-dark); background: #FFF8DF; color: var(--ink);
+  font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.pwr-btn.active-shield { background: var(--green); color: var(--white); border-color: var(--green-dark); }
+.pwr-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.q-card {
+  background: var(--white); border: 2px solid var(--card-border);
+  border-radius: 20px; padding: 14px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.q-badge {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  background: #EAF3FB; color: var(--blue-dark);
+  padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 800;
+}
+.q-prompt {
+  font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.3;
+}
+.q-sub {
+  font-size: 15px; color: var(--ink-soft); font-weight: 600;
+}
+.err-highlight {
+  background: #FFE5E8; color: var(--red-dark); padding: 1px 6px; border-radius: 6px;
+  text-decoration: underline wavy var(--red);
+}
+
+/* Sentence Builder & Order Chips */
+.build-zone {
+  min-height: 62px; padding: 8px; border-radius: 14px;
+  border: 2px dashed var(--blue); background: #F2F8FD;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.chip-bank {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+}
+.word-chip {
+  min-height: 46px; padding: 8px 14px; border-radius: 14px;
+  border: 2px solid var(--card-border); background: var(--white);
+  box-shadow: 0 3px 0 var(--card-border);
+  font-size: 18px; font-weight: 800; color: var(--ink); cursor: pointer;
+}
+.word-chip:active { transform: translateY(2px); }
+.word-chip.used { opacity: 0.3; pointer-events: none; }
+.word-chip.placed { background: #FFF3E3; border-color: var(--orange); box-shadow: 0 3px 0 var(--orange-dark); }
+
+/* Audio Control Bar */
+.audio-bar {
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+}
+.audio-btn {
+  min-height: 48px; padding: 8px 14px; border-radius: 14px;
+  border: 2px solid var(--blue); background: #EBF5FC; color: var(--blue-dark);
+  font-size: 16px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.audio-btn.stop-btn { border-color: var(--red); background: #FDECEE; color: var(--red-dark); }
+.audio-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.audio-limit-note { font-size: 13px; font-weight: 800; color: var(--orange-dark); text-align: center; }
+
+/* Flashcard 3D Flip */
+.flashcard-scene {
+  perspective: 1000px; width: 100%; height: 220px; cursor: pointer;
+}
+.flashcard-inner {
+  width: 100%; height: 100%; position: relative;
+  transform-style: preserve-3d; transition: transform 0.5s ease;
+}
+.flashcard-inner.flipped { transform: rotateY(180deg); }
+.flashcard-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border-radius: 22px; padding: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  border: 3px solid var(--orange); box-shadow: 0 8px 0 var(--orange-dark);
+  background: var(--white);
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #FFF9EE, #E9F7EE);
+  border-color: var(--green); box-shadow: 0 8px 0 var(--green-dark);
+}
+
+/* Type Answer Input */
+.type-input {
+  width: 100%; min-height: 56px; padding: 10px 14px;
+  border-radius: 16px; border: 2px solid var(--blue);
+  font-size: 20px; font-weight: 800; text-align: center;
+  background: var(--white); color: var(--ink);
+}
+
+/* ==========================================================================
+   FEEDBACK SHEET, MODALS & CELEBRATION
+   ========================================================================== */
+.feedback-sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  background: var(--white); border-top: 4px solid var(--green);
+  padding: 14px 16px 18px; box-shadow: 0 -8px 28px rgba(23,35,60,0.18);
+  transform: translateY(110%); transition: transform 0.22s ease;
+}
+.feedback-sheet.open { transform: translateY(0); }
+.feedback-sheet.is-wrong { border-top-color: var(--red); background: #FFF8F8; }
+.feedback-inner { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.fb-title { font-family: var(--font-title); font-size: 21px; font-weight: 800; }
+.fb-exp { font-size: 18px; font-weight: 700; color: var(--ink); }
+.fb-kh { font-size: 18px; color: var(--ink-soft); }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(23, 35, 60, 0.58);
+  display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--white); border-radius: 22px; padding: 18px;
+  width: 100%; max-width: 460px; max-height: 88dvh; overflow-y: auto;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+/* Certificate Canvas Preview */
+.cert-preview-wrap {
+  width: 100%; border-radius: 14px; overflow: hidden;
+  border: 2px solid var(--gold-dark); background: #FFFDF7;
+}
+.cert-preview-wrap canvas { width: 100%; height: auto; display: block; }
+
+/* Test Results Review */
+.skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.skill-card {
+  background: var(--bg); border: 2px solid var(--card-border);
+  border-radius: 14px; padding: 10px; text-align: center;
+}
+.review-item {
+  padding: 10px; border-radius: 12px; border: 1.5px solid var(--card-border);
+  margin-bottom: 8px; font-size: 15px;
+}
+.review-item.ok { background: #EEF9F2; border-color: var(--green); }
+.review-item.no { background: #FEF0F1; border-color: var(--red); }
+
+/* Footer */
+.app-footer {
+  text-align: center; padding: 12px; font-size: 13px; color: var(--ink-soft);
+  border-top: 1px solid var(--card-border); background: var(--white);
+}
+
+/* Animations */
+@keyframes shakeSoft {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+.shake { animation: shakeSoft 0.36s ease; }
+
+@keyframes geckoBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-7px) scale(1.06); }
+  70% { transform: translateY(1px) scale(0.97); }
+}
+
+@keyframes pulseBorder {
+  0%, 100% { box-shadow: 0 6px 0 var(--orange-dark), 0 0 0 0 rgba(255,138,31,0.35); }
+  50% { box-shadow: 0 6px 0 var(--orange-dark), 0 0 0 10px rgba(255,138,31,0); }
+}
+
+/* Confetti & Falling Oranges */
+#celebrationLayer {
+  position: fixed; inset: 0; pointer-events: none; z-index: 95; overflow: hidden;
+}
+.fall-item {
+  position: absolute; top: -40px;
+  animation: fallDown 2.8s linear forwards;
+}
+@keyframes fallDown {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+/* Keep 1 question per screen with no scrolling on compact 360px phones */
+@media (max-height: 700px) {
+  .topbar { padding: 6px 10px; }
+  .play-shell { padding: 6px 10px 8px; gap: 6px; min-height: calc(100dvh - 50px); }
+  .gecko-avatar { width: 46px; height: 46px; }
+  .gecko-bubble { padding: 6px 10px; font-size: 14px; }
+  .q-card { padding: 10px 12px; gap: 8px; }
+  .choice-grid { gap: 7px; }
+  .choice-btn { min-height: 56px; padding: 8px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div id="celebrationLayer" aria-hidden="true"></div>
+
+<div id="app">
+  <!-- ===================== TOP BAR (HIDDEN ON LOGIN) ===================== -->
+  <header id="topBar" class="topbar" style="display:none;">
+    <div class="topbar-left">
+      <button id="backMapBtn" class="icon-btn" style="display:none;" aria-label="Back to Map">🗺️ Map</button>
+      <div class="student-pill">
+        <span id="hdrName" class="student-name">Student</span>
+        <span class="student-meta">
+          <span id="hdrClass">10G</span>
+          <span id="sync">Ready</span>
+        </span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="muteBtn" class="icon-btn" title="Sound Effects" aria-label="Toggle Sound">🔊</button>
+      <button id="voiceBtn" class="icon-btn" title="Voice Settings" aria-label="Voice Settings">🗣️</button>
+      <button id="changeStudentBtn" class="icon-btn" title="Change Student">👤 <span class="kh" style="font-size:12px;">ប្តូរ</span></button>
+    </div>
+  </header>
+
+  <!-- ===================== SCREEN 1: STUDENT LOGIN ===================== -->
+  <section id="loginScreen" class="screen active">
+    <div class="login-wrap">
+      <div class="welcome-banner">
+        <div id="loginGecko" style="width:68px;height:68px;flex-shrink:0;"></div>
+        <div>
+          <h1>Pursat Journey • Unit 7B</h1>
+          <p><strong>Transport & Adverbs of Frequency</strong></p>
+          <p class="kh" style="font-size:13px;">សាលាវិទ្យាល័យពោធិ៍សាត់ (សាលារៀនជំនាន់ថ្មី)</p>
+          <p style="font-size:12px;color:#FFE6B3;margin-top:3px;">Teacher: OEM LIHUONG</p>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="field-label" for="classSelect">
+            Classroom / <span class="kh">ថ្នាក់រៀន</span>
+          </label>
+          <select id="classSelect" class="field-select">
+            <option value="10G">10G</option>
+            <option value="10H">10H</option>
+            <option value="10I">10I</option>
+            <option value="10J">10J</option>
+            <option value="10K">10K</option>
+            <option value="Other">Other / ផ្សេងទៀត</option>
+          </select>
+          <input id="otherClassInput" class="field-input" type="text" placeholder="Type class / វាយថ្នាក់ (e.g. 10A)" style="display:none;margin-top:8px;">
+        </div>
+
+        <div>
+          <label class="field-label" for="codeInput">
+            6-Digit Student Code / <span class="kh">លេខកូដសិស្ស ៦ ខ្ទង់</span>
+          </label>
+          <input id="codeInput" class="field-input code-display" type="text" inputmode="numeric" autocomplete="off" placeholder="000000" maxlength="10">
+          <div class="keypad" id="keypad">
+            <button type="button" class="key-btn" data-k="1">1</button>
+            <button type="button" class="key-btn" data-k="2">2</button>
+            <button type="button" class="key-btn" data-k="3">3</button>
+            <button type="button" class="key-btn" data-k="4">4</button>
+            <button type="button" class="key-btn" data-k="5">5</button>
+            <button type="button" class="key-btn" data-k="6">6</button>
+            <button type="button" class="key-btn" data-k="7">7</button>
+            <button type="button" class="key-btn" data-k="8">8</button>
+            <button type="button" class="key-btn" data-k="9">9</button>
+            <button type="button" class="key-btn key-fn" data-k="CLR">Clear</button>
+            <button type="button" class="key-btn" data-k="0">0</button>
+            <button type="button" class="key-btn key-fn" data-k="DEL">⌫</button>
+          </div>
+        </div>
+
+        <div id="loginMsg" class="status-msg"></div>
+
+        <button id="loginSubmitBtn" class="btn btn-primary btn-block" type="button">
+          Start Journey / <span class="kh">ចាប់ផ្តើម</span>
+        </button>
+      </div>
+    </div>
+    <footer class="app-footer">
+      Pursat High School (New Generation School Program) • Teacher: <strong>OEM LIHUONG</strong>
+    </footer>
+  </section>
+
+  <!-- ===================== SCREEN 2: PURSAT JOURNEY MAP ===================== -->
+  <section id="mapScreen" class="screen">
+    <div class="map-container">
+      <div class="map-header-card">
+        <div class="gecko-row" style="flex:1;">
+          <div id="mapGecko" class="gecko-avatar"></div>
+          <div style="min-width:0;">
+            <div style="font-weight:800;font-size:17px;">A Journey Across Pursat</div>
+            <div id="mapGeckoText" class="kh" style="font-size:13px;color:var(--ink-soft);">តោះ! ដំណើរកម្សាន្តរៀនភាសាអង់គ្លេស Unit 7B!</div>
+          </div>
+        </div>
+        <div class="orange-tally" title="Oranges Earned">
+          <span id="totalOranges">0</span>/18 🍊
+        </div>
+      </div>
+
+      <div id="journeyPath" class="journey-path"></div>
+    </div>
+    <footer class="app-footer">
+      Unit 7B: Transport & Adverbs of Frequency • Pursat High School (NGS) • Teacher: <strong>OEM LIHUONG</strong>
+    </footer>
+  </section>
+
+  <!-- ===================== SCREEN 3: LEVEL / FLASHCARD / TEST STAGE ===================== -->
+  <section id="playScreen" class="screen">
+    <div id="playShell" class="play-shell"></div>
+  </section>
+
+  <!-- ===================== SCREEN 4: SUMMARY & CERTIFICATE ===================== -->
+  <section id="summaryScreen" class="screen">
+    <div id="summaryContent" style="padding:14px;display:flex;flex-direction:column;gap:12px;flex:1;"></div>
+    <footer class="app-footer">
+      Pursat High School (NGS) • Teacher: <strong>OEM LIHUONG</strong>
+    </footer>
+  </section>
+</div>
+
+<!-- ===================== FEEDBACK BOTTOM SHEET ===================== -->
+<div id="feedbackSheet" class="feedback-sheet" role="status" aria-live="polite">
+  <div class="feedback-inner">
+    <div id="fbTitle" class="fb-title">Great!</div>
+    <div id="fbExp" class="fb-exp"></div>
+    <div id="fbKh" class="fb-kh kh"></div>
+    <button id="fbNextBtn" class="btn btn-green btn-block" type="button">Continue / <span class="kh">បន្ត</span></button>
+  </div>
+</div>
+
+<!-- ===================== GENERIC MODAL ===================== -->
+<div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div id="modalBox" class="modal-box"></div>
+</div>
+
+<script>
+/* ==========================================================================
+   SECTION 7: EXACT GOOGLE SHEETS SENDING & LOGIN CODE
+   Paste your Google Apps Script Web App /exec URL in SHEET_URL below.
+   ========================================================================== */
+// --- START SENDING CODE ---
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwaVcsmKrVpi4sX3i7NOnS48RsGDMfdlAue-cyWss7dNaByOIL9_dyGtAXrCRaCYoyv/exec";
+const QUEUE_KEY = "unsentResults";
+let queue = [], sending = false;
+try { queue = JSON.parse(localStorage.getItem(QUEUE_KEY)) || []; } catch (e) {}
+
+function saveQueue() {
+  try { localStorage.setItem(QUEUE_KEY, JSON.stringify(queue)); } catch (e) {}
+}
+
+async function post(data) {
+  const res = await fetch(SHEET_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" }, // keep text/plain: application/json fails
+    body: JSON.stringify(data)
+  });
+  return res.json();
+}
+
+// Gives {ok, found, name, className}. ok:false means no internet or the server is busy.
+async function login(className, code) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const data = await post({ action: "login", className, code });
+      if (data.ok) return data;
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 2000 + Math.random() * 2000));
+  }
+  return { ok: false };
+}
+
+function sendResult(record) {
+  const id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  queue.push({ id, ...record });
+  saveQueue();
+  flushQueue();
+}
+
+async function flushQueue() {
+  if (sending || !queue.length) return;
+  sending = true;
+  let refused = false;
+  try {
+    while (queue.length) {
+      const data = await post(queue[0]);
+      if (!data.ok) break;
+      if (data.saved === false) refused = true; // code no longer on the list
+      queue.shift();
+      saveQueue();
+    }
+  } catch (e) { /* offline or busy: try again later */ }
+  sending = false;
+  const badge = document.getElementById("sync");
+  if (badge) badge.textContent = queue.length ? "Waiting to send (" + queue.length + ")"
+    : refused ? "Not saved: ask your teacher" : "Sent to teacher ✓";
+}
+
+window.addEventListener("online", flushQueue);
+setInterval(flushQueue, 20000 + Math.random() * 10000);
+flushQueue();
+// --- END SENDING CODE ---
+
+/* ==========================================================================
+   CONSTANTS & ORIGINAL INLINE SVGs (GECKO, ORANGES, MAP STOPS)
+   ========================================================================== */
+const TOPIC_NAME = "Unit 7B: Transport & Adverbs of Frequency";
+const TOPIC_KEY = "unit7b_transport_freq";
+const TEACHER_NAME = "OEM LIHUONG";
+const SCHOOL_NAME = "Pursat High School (New Generation School Program)";
+
+function getGeckoSVG(mood = "happy") {
+  const eyes = mood === "cheer"
+    ? `<path d="M22 25 Q26 20 30 25" stroke="#17233C" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M40 25 Q44 20 48 25" stroke="#17233C" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="26" cy="25" r="4.5" fill="#fff"/><circle cx="27" cy="25" r="2.3" fill="#17233C"/><circle cx="44" cy="25" r="4.5" fill="#fff"/><circle cx="45" cy="25" r="2.3" fill="#17233C"/>`;
+  const mouth = mood === "think"
+    ? `<path d="M30 37 Q35 35 40 37" stroke="#17233C" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    : mood === "encourage"
+    ? `<path d="M29 36 Q35 40 41 36" stroke="#17233C" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    : `<path d="M27 35 Q35 43 43 35" stroke="#17233C" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const extra = mood === "cheer"
+    ? `<circle cx="13" cy="14" r="3" fill="#FFC531"/><circle cx="58" cy="14" r="3" fill="#FF8A1F"/>`
+    : mood === "think"
+    ? `<text x="53" y="18" font-size="14" font-weight="800" fill="#1B6CA8">?</text>` : "";
+  return `<svg viewBox="0 0 70 70" width="100%" height="100%" aria-hidden="true">
+    <circle cx="35" cy="35" r="33" fill="#E6F5EC" stroke="#2E8B57" stroke-width="2.5"/>
+    <path d="M52 50 Q64 46 60 35" stroke="#2E8B57" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="35" cy="52" rx="16" ry="12" fill="#37A366"/>
+    <ellipse cx="35" cy="54" rx="9" ry="7" fill="#DDF5E5"/>
+    <ellipse cx="35" cy="30" rx="20" ry="16" fill="#2E8B57"/>
+    <circle cx="20" cy="31" r="3.2" fill="#FF8A1F" opacity="0.45"/>
+    <circle cx="50" cy="31" r="3.2" fill="#FF8A1F" opacity="0.45"/>
+    <circle cx="35" cy="19" r="2.2" fill="#FFC531"/>
+    <circle cx="29" cy="17" r="1.5" fill="#FFC531"/>
+    <circle cx="41" cy="17" r="1.5" fill="#FFC531"/>
+    ${eyes}${mouth}${extra}
+  </svg>`;
+}
+
+function getOrangeSVG(filled = true, size = 22) {
+  return `<svg viewBox="0 0 28 28" width="${size}" height="${size}" aria-hidden="true">
+    <circle cx="14" cy="16" r="10" fill="${filled ? '#FF8A1F' : '#D5DCE6'}" stroke="${filled ? '#D96B08' : '#AEB8C7'}" stroke-width="1.8"/>
+    <path d="M14 6 Q18 1 22 4 Q18 9 14 7" fill="${filled ? '#2E8B57' : '#AEB8C7'}"/>
+    ${filled ? '<circle cx="10.5" cy="12.5" r="2" fill="#FFE0B5" opacity="0.8"/>' : ''}
+  </svg>`;
+}
+
+const STOP_ICONS = {
+  pre: `<svg viewBox="0 0 40 40" width="34" height="34"><rect x="6" y="8" width="28" height="26" rx="5" fill="#1B6CA8"/><path d="M12 16h16M12 22h16M12 28h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  l1: `<svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="23" r="12" fill="#FF8A1F"/><path d="M20 11 Q25 4 31 8 Q26 14 20 12" fill="#2E8B57"/><circle cx="16" cy="19" r="2.5" fill="#FFE3BF"/></svg>`,
+  l2: `<svg viewBox="0 0 40 40" width="34" height="34"><polygon points="20,5 34,16 29,34 11,34 6,16" fill="#DCE6F2" stroke="#1B6CA8" stroke-width="2.4"/><path d="M12 18 L28 18 L24 30 L16 30 Z" fill="#fff" opacity="0.7"/></svg>`,
+  l3: `<svg viewBox="0 0 40 40" width="34" height="34"><path d="M5 17 L9 8 H31 L35 17 Z" fill="#FF8A1F"/><rect x="8" y="17" width="24" height="16" rx="3" fill="#FFF3E0" stroke="#D96B08" stroke-width="2"/><rect x="16" y="23" width="8" height="10" fill="#1B6CA8"/></svg>`,
+  l4: `<svg viewBox="0 0 40 40" width="34" height="34"><path d="M4 25 Q20 34 36 25 L32 20 H8 Z" fill="#D96B08"/><path d="M18 20 V9 L29 15 Z" fill="#FFC531"/><path d="M4 32 Q12 29 20 32 T36 32" stroke="#1B6CA8" stroke-width="2.6" fill="none"/></svg>`,
+  l5: `<svg viewBox="0 0 40 40" width="34" height="34"><polygon points="20,5 32,25 8,25" fill="#2E8B57"/><polygon points="20,13 34,31 6,31" fill="#1F683E"/><rect x="17" y="30" width="6" height="6" fill="#8C5828"/></svg>`,
+  l6: `<svg viewBox="0 0 40 40" width="34" height="34"><path d="M9 21 L20 11 L31 21 Z" fill="#FF8A1F"/><rect x="12" y="21" width="16" height="9" fill="#FFF4DE" stroke="#D96B08" stroke-width="1.8"/><path d="M4 33 Q12 29 20 33 T36 33" stroke="#1B6CA8" stroke-width="3" fill="none"/></svg>`,
+  post: `<svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="14" fill="#2E8B57"/><path d="M13 20 L18 25 L28 14" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  grand: `<svg viewBox="0 0 40 40" width="34" height="34"><path d="M11 8 H29 V19 C29 25 25 28 20 28 C15 28 11 25 11 19 Z" fill="#FFC531" stroke="#D19A08" stroke-width="2"/><rect x="17" y="28" width="6" height="5" fill="#D19A08"/><rect x="12" y="33" width="16" height="3.5" rx="1.5" fill="#D19A08"/></svg>`
+};
+
+/* ==========================================================================
+   SECTION 8: WEB AUDIO SFX & HUMAN-LIKE TEXT-TO-SPEECH
+   ========================================================================== */
+let soundMuted = false;
+try { soundMuted = localStorage.getItem("pursat_sfx_muted") === "1"; } catch (e) {}
+let audioCtx = null;
+
+function ensureAudioCtx() {
+  if (soundMuted) return null;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  } catch (e) { return null; }
+}
+
+function playTone(freq, dur = 0.14, type = "sine", vol = 0.12, delay = 0) {
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t); osc.stop(t + dur);
+  } catch (e) {}
+}
+
+function sfxCorrect() { playTone(523, 0.12, "triangle", 0.14, 0); playTone(659, 0.14, "triangle", 0.14, 0.09); playTone(784, 0.2, "triangle", 0.14, 0.18); }
+function sfxWrong() { playTone(260, 0.16, "sawtooth", 0.08, 0); playTone(210, 0.22, "sawtooth", 0.08, 0.12); }
+function sfxClick() { playTone(440, 0.05, "sine", 0.06, 0); }
+function sfxWin() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, "triangle", 0.14, i * 0.1)); }
+
+// Speech Synthesis Manager (English voices ranked by quality, sentence pauses)
+const TTS = {
+  voices: [],
+  selectedName: "",
+  speakingId: 0,
+  noEnglishVoice: false,
+  init() {
+    try { this.selectedName = localStorage.getItem("pursat_tts_voice") || ""; } catch (e) {}
+    if (!("speechSynthesis" in window)) { this.noEnglishVoice = true; return; }
+    const load = () => {
+      const all = window.speechSynthesis.getVoices() || [];
+      const en = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      en.sort((a, b) => this.rank(b) - this.rank(a));
+      this.voices = en;
+      this.noEnglishVoice = en.length === 0;
+      if (en.length && !en.some(v => v.name === this.selectedName)) {
+        this.selectedName = en[0].name;
+      }
+    };
+    load();
+    window.speechSynthesis.onvoiceschanged = load;
+  },
+  rank(v) {
+    let s = 0;
+    const n = (v.name || "").toLowerCase();
+    if (/natural|neural|online|enhanced|premium/.test(n)) s += 50;
+    if (/google us english|google uk english|samantha|daniel|karen|serena|aria|jenny|guy/.test(n)) s += 35;
+    if (v.localService) s += 8;
+    if (/en-us|en-gb/.test((v.lang || "").toLowerCase())) s += 10;
+    if (/compact|espeak|festival/.test(n)) s -= 30;
+    return s;
+  },
+  setVoice(name) {
+    this.selectedName = name;
+    try { localStorage.setItem("pursat_tts_voice", name); } catch (e) {}
+  },
+  stop() {
+    this.speakingId++;
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  },
+  speak(text, rate = 0.9) {
+    if ("speechSynthesis" in window && !this.voices.length) {
+      const all = window.speechSynthesis.getVoices() || [];
+      const en = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      en.sort((a, b) => this.rank(b) - this.rank(a));
+      this.voices = en;
+      this.noEnglishVoice = en.length === 0;
+      if (en.length && !en.some(v => v.name === this.selectedName)) {
+        this.selectedName = en[0].name;
+      }
+    }
+    if (!("speechSynthesis" in window) || this.noEnglishVoice) {
+      showInfoModal("No English Voice / គ្មានសំឡេងអង់គ្លេស",
+        "Your phone has no English voice installed. Please enable English Text-to-Speech in phone settings, or ask your teacher.<br><span class='kh'>ទូរស័ព្ទអ្នកមិនទាន់មានសំឡេងភាសាអង់គ្លេសទេ។ សូមបើក English TTS ក្នុងការកំណត់ទូរស័ព្ទ ឬសួរគ្រូ។</span>");
+      return false;
+    }
+    this.stop();
+    const myId = this.speakingId;
+    const parts = String(text).match(/[^.!?]+[.!?]*/g) || [String(text)];
+    const chosen = this.voices.find(v => v.name === this.selectedName) || this.voices[0];
+    let idx = 0;
+    const next = () => {
+      if (myId !== this.speakingId || idx >= parts.length) return;
+      const chunk = parts[idx++].trim();
+      if (!chunk) { next(); return; }
+      const u = new SpeechSynthesisUtterance(chunk);
+      if (chosen) u.voice = chosen;
+      u.lang = chosen ? chosen.lang : "en-US";
+      u.rate = rate;
+      u.pitch = 1.0;
+      u.onend = () => {
+        if (myId === this.speakingId && idx < parts.length) {
+          setTimeout(next, 260);
+        }
+      };
+      try { window.speechSynthesis.speak(u); } catch (e) {}
+    };
+    next();
+    return true;
+  }
+};
+TTS.init();
+
+/* ==========================================================================
+   UNIT 7B SOURCE CONTENT — STRICTLY FROM TEXTBOOK PAGES 38–40
+   ========================================================================== */
+const FLASHCARDS = [
+  { en: "car", ipa: "/kɑːr/", kh: "រថយន្ត (ឡាន)", ex: "Richard always drives a car." },
+  { en: "van", ipa: "/væn/", kh: "ឡានវ៉ែន (ឡានដឹកអ្នកដំណើរ)", ex: "Somnang often drives a van." },
+  { en: "bike", ipa: "/baɪk/", kh: "កង់", ex: "Channy never rides a bike." },
+  { en: "scooter", ipa: "/ˈskuː.tər/", kh: "ម៉ូតូស្គូទ័រ", ex: "Kosal sometimes rides a scooter." },
+  { en: "bus", ipa: "/bʌs/", kh: "ឡានក្រុង", ex: "Lynn often takes a bus to Phnom Penh." },
+  { en: "tuk tuk", ipa: "/ˈtʊk.tʊk/", kh: "រ៉ឺម៉កកង់បី (ទុកទុក)", ex: "Lynn rarely takes a tuk tuk." },
+  { en: "motorbike", ipa: "/ˈməʊ.tə.baɪk/", kh: "ម៉ូតូ", ex: "He rides a motorbike to school." },
+  { en: "vehicle", ipa: "/ˈviː.ə.kəl/", kh: "យានជំនិះ", ex: "A car or bike is a vehicle." },
+  { en: "drive", ipa: "/draɪv/", kh: "បើកបរ (ឡាន/វ៉ែន)", ex: "We always drive a van to the market." },
+  { en: "ride", ipa: "/raɪd/", kh: "ជិះ (កង់/ម៉ូតូ)", ex: "How often do you ride a scooter?" },
+  { en: "take", ipa: "/teɪk/", kh: "ជិះ (ឡានក្រុង/ទុកទុក)", ex: "I rarely take a tuk tuk." },
+  { en: "always", ipa: "/ˈɔːl.weɪz/", kh: "តែងតែ (100%)", ex: "Richard always drives a car." },
+  { en: "usually", ipa: "/ˈjuː.ʒu.ə.li/", kh: "ជាធម្មតា", ex: "Tim and Lynn usually eat breakfast together." },
+  { en: "often", ipa: "/ˈɒf.ən/", kh: "ជាញឹកញាប់ (75%)", ex: "Kosal and Channy often watch TV." },
+  { en: "sometimes", ipa: "/ˈsʌm.taɪmz/", kh: "ជួនកាល (50%)", ex: "She sometimes rides a bike." },
+  { en: "occasionally", ipa: "/əˈkeɪ.ʒən.əl.i/", kh: "ម្តងម្កាល", ex: "Leakhana occasionally goes to bed at 9:15." },
+  { en: "rarely", ipa: "/ˈreə.li/", kh: "កម្រ (10%)", ex: "Richard rarely gets up before 6:30." },
+  { en: "never", ipa: "/ˈnev.ər/", kh: "មិនដែល (0%)", ex: "Kosal and Tim never walk to the pagoda." }
+];
+
+// LEVEL 1: Orange Orchard (A1 — Vocabulary Matching EN->KH & KH->EN, 16 items)
+const L1_POOL = [
+  { type: "mc", q: "What is 'car' in Khmer?", khQ: "តើ 'car' មានន័យដូចម្តេច?", opts: ["រថយន្ត (ឡាន)", "ឡានក្រុង", "កង់", "ទុកទុក"], ans: "រថយន្ត (ឡាន)", exp: "A car is a small 4-wheel vehicle we drive.", khExp: "car = រថយន្ត (ឡាន)" },
+  { type: "mc", q: "What is 'bus' in Khmer?", khQ: "តើ 'bus' មានន័យដូចម្តេច?", opts: ["ឡានក្រុង", "ម៉ូតូស្គូទ័រ", "ឡានវ៉ែន", "កង់"], ans: "ឡានក្រុង", exp: "We take a bus to Phnom Penh.", khExp: "bus = ឡានក្រុង" },
+  { type: "mc", q: "What is 'scooter' in Khmer?", khQ: "តើ 'scooter' មានន័យដូចម្តេច?", opts: ["ម៉ូតូស្គូទ័រ", "ឡានដឹកទំនិញ", "ទុកទុក", "រថយន្ត"], ans: "ម៉ូតូស្គូទ័រ", exp: "We ride a scooter.", khExp: "scooter = ម៉ូតូស្គូទ័រ" },
+  { type: "mc", q: "What is 'van' in Khmer?", khQ: "តើ 'van' មានន័យដូចម្តេច?", opts: ["ឡានវ៉ែន", "កង់", "ម៉ូតូ", "ទុកទុក"], ans: "ឡានវ៉ែន", exp: "We drive a van to the market.", khExp: "van = ឡានវ៉ែន" },
+  { type: "mc", q: "What is 'tuk tuk' in Khmer?", khQ: "តើ 'tuk tuk' មានន័យដូចម្តេច?", opts: ["រ៉ឺម៉កកង់បី (ទុកទុក)", "ឡានក្រុង", "កង់", "ឡានវ៉ែន"], ans: "រ៉ឺម៉កកង់បី (ទុកទុក)", exp: "We take a tuk tuk to a restaurant.", khExp: "tuk tuk = រ៉ឺម៉កកង់បី (ទុកទុក)" },
+  { type: "mc", q: "What is 'vehicle' in Khmer?", khQ: "តើ 'vehicle' មានន័យដូចម្តេច?", opts: ["យានជំនិះ", "ភោជនីយដ្ឋាន", "ផ្សារ", "វត្ត"], ans: "យានជំនិះ", exp: "A vehicle is a machine we use for transport.", khExp: "vehicle = យានជំនិះ" },
+  { type: "mc", q: "What is 'always' (100%) in Khmer?", khQ: "តើ 'always' មានន័យដូចម្តេច?", opts: ["តែងតែ", "មិនដែល", "កម្រ", "ជួនកាល"], ans: "តែងតែ", exp: "Always means every time (100%).", khExp: "always = តែងតែ (100%)" },
+  { type: "mc", q: "What is 'never' (0%) in Khmer?", khQ: "តើ 'never' មានន័យដូចម្តេច?", opts: ["មិនដែល", "តែងតែ", "ជាញឹកញាប់", "ជាធម្មតា"], ans: "មិនដែល", exp: "Never means zero times (0%).", khExp: "never = មិនដែល (0%)" },
+  { type: "mc", q: "Choose the English word for: កង់", khQ: "ជ្រើសពាក្យអង់គ្លេសសម្រាប់៖ កង់", opts: ["bike", "bus", "car", "van"], ans: "bike", exp: "Bike (bicycle) means កង់.", khExp: "កង់ = bike" },
+  { type: "mc", q: "Choose the English word for: ជួនកាល (50%)", khQ: "ជ្រើសពាក្យអង់គ្លេសសម្រាប់៖ ជួនកាល", opts: ["sometimes", "always", "never", "rarely"], ans: "sometimes", exp: "Sometimes = 50% of the time.", khExp: "ជួនកាល = sometimes (50%)" },
+  { type: "mc", q: "Choose the English word for: កម្រ (10%)", khQ: "ជ្រើសពាក្យអង់គ្លេសសម្រាប់៖ កម្រ", opts: ["rarely", "often", "always", "usually"], ans: "rarely", exp: "Rarely means 10%, almost never.", khExp: "កម្រ = rarely (10%)" },
+  { type: "mc", q: "Choose the English word for: ជាញឹកញាប់ (75%)", khQ: "ជ្រើសពាក្យអង់គ្លេសសម្រាប់៖ ជាញឹកញាប់", opts: ["often", "never", "rarely", "sometimes"], ans: "often", exp: "Often means 75%, many times.", khExp: "ជាញឹកញាប់ = often (75%)" },
+  { type: "mc", q: "Choose the English word for: ជាធម្មតា", khQ: "ជ្រើសពាក្យអង់គ្លេសសម្រាប់៖ ជាធម្មតា", opts: ["usually", "never", "rarely", "occasionally"], ans: "usually", exp: "Usually means what we normally do.", khExp: "ជាធម្មតា = usually" },
+  { type: "mc", q: "Choose the English word for: ម្តងម្កាល", khQ: "ជ្រើសពាក្យអង់គ្លេសសម្រាប់៖ ម្តងម្កាល", opts: ["occasionally", "always", "usually", "often"], ans: "occasionally", exp: "Occasionally means a little bit (positive).", khExp: "ម្តងម្កាល = occasionally" },
+  { type: "mc", q: "Which verb goes with 'a car' and 'a van'?", khQ: "កិរិយាស័ព្ទណាប្រើជាមួយ car និង van?", opts: ["drive", "ride", "take", "walk"], ans: "drive", exp: "We drive a car and drive a van.", khExp: "ប្រើ drive ជាមួយ car និង van" },
+  { type: "mc", q: "Which verb goes with 'a bus' and 'a tuk tuk'?", khQ: "កិរិយាស័ព្ទណាប្រើជាមួយ bus និង tuk tuk?", opts: ["take", "drive", "ride", "walk"], ans: "take", exp: "We take a bus and take a tuk tuk.", khExp: "ប្រើ take ជាមួយ bus និង tuk tuk" }
+];
+
+// LEVEL 2: Marble Workshop (A1-A2 — Fill in the blank & Build the sentence, 16 items)
+const L2_POOL = [
+  { type: "mc", q: "Richard always ___ a car.", khQ: "បំពេញចន្លោះ៖", opts: ["drives", "rides", "takes", "walks"], ans: "drives", exp: "Use 'drives' with he/Richard + a car.", khExp: "Richard (he) + drives a car" },
+  { type: "mc", q: "Kosal sometimes ___ a scooter.", khQ: "បំពេញចន្លោះ៖", opts: ["rides", "drives", "takes", "goes"], ans: "rides", exp: "We ride a scooter or a bike.", khExp: "ប្រើ rides ជាមួយ scooter" },
+  { type: "mc", q: "Lynn rarely ___ a tuk tuk.", khQ: "បំពេញចន្លោះ៖", opts: ["takes", "drives", "rides", "walks"], ans: "takes", exp: "We take a tuk tuk or a bus.", khExp: "ប្រើ takes ជាមួយ tuk tuk" },
+  { type: "mc", q: "We always ___ a van to the market.", khQ: "បំពេញចន្លោះ៖", opts: ["drive", "drives", "ride", "take"], ans: "drive", exp: "With 'we', use base verb 'drive' + a van.", khExp: "We + drive a van (គ្មាន -s)" },
+  { type: "mc", q: "How often ___ you ride a scooter to school?", khQ: "បំពេញចន្លោះ៖", opts: ["do", "does", "is", "are"], ans: "do", exp: "Use 'do' with I, you, we, they.", khExp: "ប្រើ do ជាមួយ you" },
+  { type: "mc", q: "How often ___ Lynn take a bus to Phnom Penh?", khQ: "បំពេញចន្លោះ៖", opts: ["does", "do", "is", "has"], ans: "does", exp: "Use 'does' with he/she/Lynn.", khExp: "ប្រើ does ជាមួយ Lynn (she)" },
+  { type: "mc", q: "Richard ___ drive a truck. He rides a motorbike.", khQ: "បំពេញចន្លោះ៖", opts: ["doesn't", "don't", "isn't", "aren't"], ans: "doesn't", exp: "Use 'doesn't' for he/she/it negatives.", khExp: "Richard (he) ប្រើ doesn't" },
+  { type: "mc", q: "Leakhana and Somnang ___ watch TV in the morning.", khQ: "បំពេញចន្លោះ៖", opts: ["don't", "doesn't", "isn't", "not"], ans: "don't", exp: "Two people (they) use 'don't'.", khExp: "មនុស្សពីរនាក់ (they) ប្រើ don't" },
+  { type: "build", q: "Build the sentence:", khQ: "រៀបពាក្យជាប្រយោគត្រឹមត្រូវ៖", words: ["Somnang", "often", "drives", "a", "van."], ans: "Somnang often drives a van.", exp: "Adverb 'often' goes between subject and verb.", khExp: "ប្រធាន + often + កិរិយាស័ព្ទ" },
+  { type: "build", q: "Build the sentence:", khQ: "រៀបពាក្យជាប្រយោគត្រឹមត្រូវ៖", words: ["Channy", "never", "rides", "a", "bike."], ans: "Channy never rides a bike.", exp: "Subject + never + rides + a bike.", khExp: "Channy + never + rides + a bike." },
+  { type: "build", q: "Build the sentence:", khQ: "រៀបពាក្យជាប្រយោគត្រឹមត្រូវ៖", words: ["I", "rarely", "take", "a", "tuk tuk."], ans: "I rarely take a tuk tuk.", exp: "Put 'rarely' before the main verb 'take'.", khExp: "ដាក់ rarely មុខកិរិយាស័ព្ទ take" },
+  { type: "build", q: "Build the question:", khQ: "រៀបពាក្យជាសំណួរ៖", words: ["How", "often", "do", "you", "walk?"], ans: "How often do you walk?", exp: "How often + do + subject + verb?", khExp: "How often + do + you + walk?" },
+  { type: "build", q: "Build the negative sentence:", khQ: "រៀបពាក្យជាប្រយោគបដិសេធ៖", words: ["Vicki", "doesn't", "work", "at", "the", "market."], ans: "Vicki doesn't work at the market.", exp: "After 'doesn't', use base verb 'work'.", khExp: "ក្រោយ doesn't ប្រើកិរិយាស័ព្ទដើម work" },
+  { type: "build", q: "Build the sentence:", khQ: "រៀបពាក្យជាប្រយោគត្រឹមត្រូវ៖", words: ["I", "don't", "usually", "drive", "a", "car."], ans: "I don't usually drive a car.", exp: "In negative sentences, 'usually' goes after 'don't'.", khExp: "ក្នុងប្រយោគបដិសេធ usually នៅក្រោយ don't" },
+  { type: "build", q: "Build the question:", khQ: "រៀបពាក្យជាសំណួរ៖", words: ["Does", "Richard", "drive", "a", "truck?"], ans: "Does Richard drive a truck?", exp: "Does + subject + base verb?", khExp: "Does + Richard + drive + a truck?" },
+  { type: "build", q: "Build the sentence:", khQ: "រៀបពាក្យជាប្រយោគត្រឹមត្រូវ៖", words: ["Tim and Lynn", "usually", "eat", "breakfast."], ans: "Tim and Lynn usually eat breakfast.", exp: "Subject + usually + eat + breakfast.", khExp: "Tim and Lynn + usually + eat breakfast." }
+];
+
+// LEVEL 3: Town Market (A2 — Find & fix error + Multiple choice in context, 16 items)
+const L3_POOL = [
+  { type: "mc", badge: "Find & Fix", q: "Fix the error: 'He <span class=\"err-highlight\">don't</span> ride a motorbike.'", khQ: "កែពាក្យខុស៖", opts: ["He doesn't ride a motorbike.", "He doesn't rides a motorbike.", "He not ride a motorbike.", "He don't rides a motorbike."], ans: "He doesn't ride a motorbike.", exp: "Use 'doesn't' + base verb 'ride' with 'he'.", khExp: "He ប្រើ doesn't + ride (គ្មាន -s)" },
+  { type: "mc", badge: "Find & Fix", q: "Fix the error: 'Does Kosal <span class=\"err-highlight\">gets up</span> at 6:00?'", khQ: "កែពាក្យខុស៖", opts: ["Does Kosal get up at 6:00?", "Do Kosal gets up at 6:00?", "Does Kosal getting up at 6:00?", "Is Kosal get up at 6:00?"], ans: "Does Kosal get up at 6:00?", exp: "After 'Does', use base verb 'get up' (no -s).", khExp: "ក្រោយ Does ប្រើ get up (មិនថែម -s)" },
+  { type: "mc", badge: "Find & Fix", q: "Fix the error: 'Richard <span class=\"err-highlight\">drives always</span> a car.'", khQ: "កែទីតាំងគុណកិរិយា៖", opts: ["Richard always drives a car.", "Richard drives a car always.", "Always drives Richard a car.", "Richard always drive a car."], ans: "Richard always drives a car.", exp: "Put 'always' between the subject and main verb.", khExp: "ដាក់ always ចន្លោះប្រធាន និងកិរិយាស័ព្ទ" },
+  { type: "mc", badge: "Find & Fix", q: "Fix the error: 'I <span class=\"err-highlight\">usually don't</span> drive a car.'", khQ: "កែទីតាំងពាក្យក្នុងប្រយោគបដិសេធ៖", opts: ["I don't usually drive a car.", "I doesn't usually drive a car.", "I don't drive usually a car.", "I not usually drive a car."], ans: "I don't usually drive a car.", exp: "In negative sentences, put the adverb after don't.", khExp: "ដាក់ usually នៅក្រោយ don't" },
+  { type: "mc", badge: "Find & Fix", q: "Fix the error: 'She often <span class=\"err-highlight\">drives</span> a bus to Phnom Penh.'", khQ: "កែកិរិយាស័ព្ទខុស៖", opts: ["She often takes a bus to Phnom Penh.", "She often rides a bus to Phnom Penh.", "She often take a bus to Phnom Penh.", "She often walks a bus to Phnom Penh."], ans: "She often takes a bus to Phnom Penh.", exp: "Passengers 'take a bus', not 'drive a bus'.", khExp: "អ្នកដំណើរប្រើ takes a bus" },
+  { type: "mc", badge: "Find & Fix", q: "Fix the error: 'How often <span class=\"err-highlight\">do</span> Channy ride a bike?'", khQ: "កែពាក្យខុស៖", opts: ["How often does Channy ride a bike?", "How often does Channy rides a bike?", "How often is Channy ride a bike?", "How often do Channy rides a bike?"], ans: "How often does Channy ride a bike?", exp: "Channy = she, so use 'does' + base verb 'ride'.", khExp: "Channy (she) ប្រើ does + ride" },
+  { type: "mc", badge: "Find & Fix", q: "Fix the error: 'Kosal and Tim <span class=\"err-highlight\">walks</span> to the pagoda.'", khQ: "កែពាក្យខុស៖", opts: ["Kosal and Tim walk to the pagoda.", "Kosal and Tim walking to the pagoda.", "Kosal and Tim doesn't walk to the pagoda.", "Kosal and Tim is walk to the pagoda."], ans: "Kosal and Tim walk to the pagoda.", exp: "Two people (they) take 'walk' without -s.", khExp: "ប្រធានពហុវចនៈប្រើ walk (គ្មាន -s)" },
+  { type: "mc", badge: "Find & Fix", q: "Fix the error: 'Vicki doesn't <span class=\"err-highlight\">works</span> at the market.'", khQ: "កែពាក្យខុស៖", opts: ["Vicki doesn't work at the market.", "Vicki don't work at the market.", "Vicki doesn't working at the market.", "Vicki not works at the market."], ans: "Vicki doesn't work at the market.", exp: "Never add -s to the verb after 'doesn't'.", khExp: "ក្រោយ doesn't មិនត្រូវថែម -s ទេ" },
+  { type: "mc", badge: "In Context", q: "Richard hates early mornings. He ___ gets up before 6:30.", khQ: "ជ្រើសពាក្យសមនឹងអត្ថន័យ៖", opts: ["rarely", "always", "usually", "often"], ans: "rarely", exp: "He doesn't like early mornings, so he rarely gets up early.", khExp: "គាត់មិនចូលចិត្តក្រោកព្រឹក ដូច្នេះ rarely (កម្រ)" },
+  { type: "mc", badge: "In Context", q: "Leakhana likes long sleep, so she ___ goes to bed at 9:15 (a little bit, positive).", khQ: "ជ្រើសពាក្យតាមច្បាប់ Unit 7B៖", opts: ["occasionally", "never", "always", "rarely"], ans: "occasionally", exp: "'Occasionally' has a positive sound: not often, a little bit.", khExp: "occasionally មានន័យវិជ្ជមាន (ម្តងម្កាល)" },
+  { type: "mc", badge: "In Context", q: "Which word means 'what we normally do; not special'?", khQ: "ពាក្យណាមានន័យថា ធ្វើជាធម្មតា?", opts: ["usually", "rarely", "never", "occasionally"], ans: "usually", exp: "We use 'usually' for what we generally or normally do.", khExp: "usually = ជាធម្មតា" },
+  { type: "mc", badge: "In Context", q: "Which word has a negative sound meaning 'almost never'?", khQ: "ពាក្យណាមានន័យអវិជ្ជមានថា សឹងតែមិនដែល?", opts: ["rarely", "occasionally", "often", "usually"], ans: "rarely", exp: "Rarely (10%) means we almost don't do it.", khExp: "rarely មានន័យសឹងតែមិនដែល (10%)" },
+  { type: "mc", badge: "In Context", q: "A: Does Kosal get up at 6:00? B: No, he ___. He gets up at 6:30.", khQ: "ជ្រើសចម្លើយត្រឹមត្រូវ៖", opts: ["doesn't", "don't", "isn't", "never"], ans: "doesn't", exp: "Question starts with 'Does', so short answer is 'No, he doesn't.'", khExp: "សំណួរ Does ឆ្លើយថា No, he doesn't." },
+  { type: "mc", badge: "In Context", q: "A: Do we always have dinner at 5:00? B: No, we ___ (normally) have dinner at 5:45.", khQ: "ជ្រើសពាក្យមានន័យថា ជាធម្មតា៖", opts: ["usually", "never", "doesn't", "rarely"], ans: "usually", exp: "From Unit 7B Ex. 5: We usually have dinner at quarter to six (5:45).", khExp: "usually = ជាធម្មតា" },
+  { type: "mc", badge: "In Context", q: "A: How often do Richard and Vicki drive a car to the river? B: Only 10% of the time. They ___ drive there.", khQ: "10% ត្រូវនឹងពាក្យណា?", opts: ["rarely", "often", "sometimes", "always"], ans: "rarely", exp: "10% on the frequency arrow is 'rarely'.", khExp: "10% = rarely (កម្រ)" },
+  { type: "mc", badge: "In Context", q: "Kosal and Channy watch TV many evenings, but not every evening. They ___ watch TV.", khQ: "ញឹកញាប់ តែមិនរាល់ថ្ងៃ ត្រូវនឹងពាក្យណា?", opts: ["often", "always", "never", "rarely"], ans: "often", exp: "'Often' means many times — more than sometimes, not always.", khExp: "often = ច្រើនដង តែមិនតែងតែ" }
+];
+
+// LEVEL 4: River Boat Race (A2-B1 — Timed, Same-meaning sentences & Speed, 16 items)
+const L4_POOL = [
+  { type: "mc", q: "Same meaning: 'Richard drives a car Mon–Sat (100%).'", khQ: "ប្រយោគណាមានន័យដូចគ្នា?", opts: ["Richard always drives a car.", "Richard often drives a car.", "Richard sometimes drives a car.", "Richard rarely drives a car."], ans: "Richard always drives a car.", exp: "100% (every day) = always.", khExp: "100% = always (តែងតែ)" },
+  { type: "mc", q: "Same meaning: 'Channy rides a bike 0% of the time.'", khQ: "ប្រយោគណាមានន័យដូចគ្នា?", opts: ["Channy never rides a bike.", "Channy rarely rides a bike.", "Channy sometimes rides a bike.", "Channy doesn't always ride a bike."], ans: "Channy never rides a bike.", exp: "0% = never.", khExp: "0% = never (មិនដែល)" },
+  { type: "mc", q: "Same meaning: 'Lynn takes a tuk tuk 10% of the time.'", khQ: "ប្រយោគណាមានន័យដូចគ្នា?", opts: ["Lynn rarely takes a tuk tuk.", "Lynn never takes a tuk tuk.", "Lynn often takes a tuk tuk.", "Lynn always takes a tuk tuk."], ans: "Lynn rarely takes a tuk tuk.", exp: "10% = rarely.", khExp: "10% = rarely (កម្រ)" },
+  { type: "mc", q: "Same meaning: 'Kosal rides a scooter 50% of the time.'", khQ: "ប្រយោគណាមានន័យដូចគ្នា?", opts: ["Kosal sometimes rides a scooter.", "Kosal often rides a scooter.", "Kosal rarely rides a scooter.", "Kosal always rides a scooter."], ans: "Kosal sometimes rides a scooter.", exp: "50% = sometimes.", khExp: "50% = sometimes (ជួនកាល)" },
+  { type: "mc", q: "Same meaning: 'Somnang drives a van 75% of the time.'", khQ: "ប្រយោគណាមានន័យដូចគ្នា?", opts: ["Somnang often drives a van.", "Somnang sometimes drives a van.", "Somnang always drives a van.", "Somnang rarely drives a van."], ans: "Somnang often drives a van.", exp: "75% on the chart = often.", khExp: "75% = often (ជាញឹកញាប់)" },
+  { type: "mc", q: "Same meaning: 'Kosal gets up at 6:30.'", khQ: "ម៉ោង 6:30 អានដូចម្តេច?", opts: ["Kosal gets up at half past six.", "Kosal gets up at six o'clock.", "Kosal gets up at quarter to six.", "Kosal gets up at quarter past six."], ans: "Kosal gets up at half past six.", exp: "6:30 = half past six.", khExp: "6:30 = half past six" },
+  { type: "mc", q: "Same meaning: 'We have dinner at 5:45.'", khQ: "ម៉ោង 5:45 អានដូចម្តេច?", opts: ["We have dinner at quarter to six.", "We have dinner at five o'clock.", "We have dinner at half past five.", "We have dinner at quarter past five."], ans: "We have dinner at quarter to six.", exp: "5:45 = quarter to six.", khExp: "5:45 = quarter to six" },
+  { type: "mc", q: "Same meaning: 'Vicki works at the school, not the market.'", khQ: "ប្រយោគណាមានន័យដូចគ្នា?", opts: ["Vicki doesn't work at the market. She works at the school.", "Vicki don't work at the market. She works at the school.", "Vicki doesn't works at the market. She work at the school.", "Vicki works at the market, not the school."], ans: "Vicki doesn't work at the market. She works at the school.", exp: "Correct negative with 'doesn't work' + positive 'works'.", khExp: "doesn't work ... works" },
+  { type: "mc", q: "Same meaning: 'Richard rides a motorbike, not a truck.'", khQ: "ប្រយោគណាមានន័យដូចគ្នា?", opts: ["Richard doesn't drive a truck, he rides a motorbike.", "Richard doesn't ride a truck, he drives a motorbike.", "Richard don't drive a truck, he rides a motorbike.", "Richard doesn't drives a truck, he rides a motorbike."], ans: "Richard doesn't drive a truck, he rides a motorbike.", exp: "We 'drive a truck' and 'ride a motorbike'.", khExp: "drive a truck / ride a motorbike" },
+  { type: "mc", q: "Same meaning: 'He goes to bed after 11:30 pm sometimes.'", khQ: "ប្រយោគណាមានន័យដូចគ្នា?", opts: ["He doesn't always go to bed before 11:30 pm.", "He never goes to bed before 11:30 pm.", "He always goes to bed before 11:30 pm.", "He don't always go to bed before 11:30 pm."], ans: "He doesn't always go to bed before 11:30 pm.", exp: "'Doesn't always' means not every time.", khExp: "doesn't always = មិនតែងតែ" },
+  { type: "mc", q: "Which question matches: 'She sometimes rides a bike to a football match.'?", khQ: "សំណួរណាត្រូវនឹងចម្លើយនេះ?", opts: ["How often does Channy ride a bike to a football match?", "How often do Channy ride a bike to a football match?", "Does Channy never ride a bike to a football match?", "How often does Channy drives a bike to a football match?"], ans: "How often does Channy ride a bike to a football match?", exp: "Use 'How often does + Channy + ride...?'", khExp: "How often does Channy ride...?" },
+  { type: "mc", q: "Which question matches: 'Kosal and Tim never walk to the pagoda.'?", khQ: "សំណួរណាត្រូវនឹងចម្លើយនេះ?", opts: ["How often do Kosal and Tim walk to the pagoda?", "How often does Kosal and Tim walk to the pagoda?", "Do Kosal and Tim walks to the pagoda?", "How often are Kosal and Tim walk to the pagoda?"], ans: "How often do Kosal and Tim walk to the pagoda?", exp: "Plural subject uses 'How often do...?'", khExp: "ប្រធានពហុវចនៈប្រើ How often do...?" },
+  { type: "mc", q: "Fast check! Which sentence is 100% grammatically correct?", khQ: "ប្រយោគណាត្រឹមត្រូវ ១០០%?", opts: ["She never does her homework before dinner.", "She never do her homework before dinner.", "She does never her homework before dinner.", "She doesn't never do her homework before dinner."], ans: "She never does her homework before dinner.", exp: "Subject + never + does (3rd person singular).", khExp: "She + never + does" },
+  { type: "mc", q: "Fast check! Which sentence has the right verb + vehicle?", khQ: "ប្រយោគណាប្រើកិរិយាស័ព្ទត្រូវនឹងយានជំនិះ?", opts: ["We always drive a van to the market.", "We always ride a van to the market.", "We always take a bike to the market.", "We always drive a tuk tuk to the market."], ans: "We always drive a van to the market.", exp: "Drive a car/van; ride a bike/scooter; take a bus/tuk tuk.", khExp: "drive a van គឺត្រឹមត្រូវ" },
+  { type: "mc", q: "Same meaning: 'Leakhana goes to bed at 9:15.'", khQ: "ម៉ោង 9:15 អានដូចម្តេច?", opts: ["Leakhana goes to bed at quarter past nine.", "Leakhana goes to bed at quarter to nine.", "Leakhana goes to bed at half past nine.", "Leakhana goes to bed at nine o'clock."], ans: "Leakhana goes to bed at quarter past nine.", exp: "9:15 = quarter past nine.", khExp: "9:15 = quarter past nine" },
+  { type: "mc", q: "Fast check! 'Do you often eat fruit for breakfast?' — Best answer:", khQ: "ជ្រើសចម្លើយត្រឹមត្រូវ៖", opts: ["Yes, I often eat fruit for breakfast.", "Yes, I eat fruit often for always.", "Yes, I does eat fruit for breakfast.", "No, I doesn't eat fruit for breakfast."], ans: "Yes, I often eat fruit for breakfast.", exp: "With 'I', put 'often' before base verb 'eat'.", khExp: "I + often + eat" }
+];
+
+// LEVEL 5: Cardamom Forest (Listening A2-B1 — Listen & Choose, Listen & Type One Word, Put Events in Order, 16 items)
+const L5_POOL = [
+  { type: "listen_mc", audio: "Richard always drives a car to work.", q: "How does Richard go to work?", khQ: "ស្តាប់ រួចជ្រើសចម្លើយ៖", opts: ["He always drives a car.", "He sometimes rides a bike.", "He never drives a car.", "He often takes a bus."], ans: "He always drives a car.", exp: "Audio: 'Richard always drives a car to work.'", khExp: "Richard តែងតែបើកឡានទៅធ្វើការ" },
+  { type: "listen_mc", audio: "Lynn often takes a bus to Phnom Penh.", q: "Where does Lynn often take a bus?", khQ: "តើ Lynn ជិះឡានក្រុងទៅណា?", opts: ["Phnom Penh", "The market", "The pagoda", "The river"], ans: "Phnom Penh", exp: "Audio: 'Lynn often takes a bus to Phnom Penh.'", khExp: "នាងជិះឡានក្រុងទៅភ្នំពេញ" },
+  { type: "listen_mc", audio: "Kosal and Tim never walk to the pagoda.", q: "How often do Kosal and Tim walk to the pagoda?", khQ: "តើពួកគេដើរទៅវត្តញឹកញាប់ប៉ុណ្ណា?", opts: ["Never (0%)", "Always (100%)", "Often (75%)", "Sometimes (50%)"], ans: "Never (0%)", exp: "Audio: 'Kosal and Tim never walk to the pagoda.'", khExp: "ពួកគេមិនដែលដើរទៅវត្តទេ (never)" },
+  { type: "listen_mc", audio: "Vicki doesn't work at the market. She works at the school.", q: "Where does Vicki work?", khQ: "តើ Vicki ធ្វើការនៅឯណា?", opts: ["At the school", "At the market", "At a restaurant", "By the river"], ans: "At the school", exp: "She doesn't work at the market; she works at the school.", khExp: "នាងធ្វើការនៅសាលារៀន" },
+  { type: "listen_mc", audio: "Kosal doesn't get up at six o'clock. He gets up at half past six.", q: "What time does Kosal get up?", khQ: "តើ Kosal ក្រោកពីដំណេកម៉ោងប៉ុន្មាន?", opts: ["6:30", "6:00", "5:45", "9:15"], ans: "6:30", exp: "Half past six = 6:30.", khExp: "half past six = ម៉ោង 6:30" },
+  { type: "listen_mc", audio: "Leakhana and Somnang don't watch TV in the morning. They watch TV in the evening.", q: "When do they watch TV?", khQ: "តើពួកគេមើលទូរទស្សន៍ពេលណា?", opts: ["In the evening", "In the morning", "At breakfast", "At school"], ans: "In the evening", exp: "Audio: 'They watch TV in the evening.'", khExp: "ពួកគេមើលទូរទស្សន៍ពេលល្ងាច" },
+  { type: "listen_type", audio: "Somnang often drives a van.", q: "Listen and type the ONE missing word: Somnang often drives a ___.", khQ: "ស្តាប់ រួចវាយពាក្យ ១ ពាក្យដែលបាត់៖", ans: "van", exp: "The word is 'van'.", khExp: "ពាក្យដែលត្រូវវាយគឺ van" },
+  { type: "listen_type", audio: "Channy sometimes rides a bike.", q: "Listen and type the ONE missing word: Channy sometimes rides a ___.", khQ: "ស្តាប់ រួចវាយពាក្យ ១ ពាក្យ៖", ans: "bike", exp: "The word is 'bike'.", khExp: "ពាក្យដែលត្រូវវាយគឺ bike" },
+  { type: "listen_type", audio: "I rarely take a tuk tuk to a restaurant.", q: "Listen and type the ONE missing word: I ___ take a tuk tuk to a restaurant.", khQ: "ស្តាប់ រួចវាយពាក្យ ១ ពាក្យ៖", ans: "rarely", exp: "The frequency adverb is 'rarely'.", khExp: "ពាក្យដែលត្រូវវាយគឺ rarely" },
+  { type: "listen_type", audio: "Richard doesn't drive a truck. He rides a motorbike.", q: "Listen and type the ONE missing word: He rides a ___.", khQ: "ស្តាប់ រួចវាយពាក្យ ១ ពាក្យ៖", ans: "motorbike", exp: "The vehicle is 'motorbike'.", khExp: "ពាក្យដែលត្រូវវាយគឺ motorbike" },
+  { type: "listen_type", audio: "Tim and Lynn usually eat breakfast together.", q: "Listen and type the ONE missing word: Tim and Lynn ___ eat breakfast together.", khQ: "ស្តាប់ រួចវាយពាក្យ ១ ពាក្យ៖", ans: "usually", exp: "The adverb is 'usually'.", khExp: "ពាក្យដែលត្រូវវាយគឺ usually" },
+  { type: "listen_type", audio: "Kosal sometimes rides a scooter to school.", q: "Listen and type the ONE missing word: Kosal sometimes rides a ___ to school.", khQ: "ស្តាប់ រួចវាយពាក្យ ១ ពាក្យ៖", ans: "scooter", exp: "The vehicle is 'scooter'.", khExp: "ពាក្យដែលត្រូវវាយគឺ scooter" },
+  { type: "listen_order", audio: "First, Kosal gets up at six thirty. Next, he eats fruit for breakfast. Finally, he rides a scooter to school.", q: "Listen and put the 3 events in order:", khQ: "ស្តាប់ រួចចុចរៀបលំដាប់ ១ ២ ៣៖", events: ["Gets up at 6:30", "Eats fruit for breakfast", "Rides a scooter to school"], exp: "Order: Gets up -> Eats fruit -> Rides a scooter.", khExp: "ក្រោកពីដំណេក -> ញ៉ាំផ្លែឈើ -> ជិះម៉ូតូស្គូទ័រ" },
+  { type: "listen_order", audio: "First, Tim has breakfast. Next, he has a shower. Finally, he walks to school.", q: "Listen and put the 3 events in order:", khQ: "ស្តាប់ រួចចុចរៀបលំដាប់ ១ ២ ៣៖", events: ["Has breakfast", "Has a shower", "Walks to school"], exp: "Order: Breakfast -> Shower -> Walks to school.", khExp: "ញ៉ាំអាហារពេលព្រឹក -> ងូតទឹក -> ដើរទៅសាលា" },
+  { type: "listen_order", audio: "First, Channy does her homework. Next, she has dinner at five forty-five. Finally, she watches TV with her family.", q: "Listen and put the 3 events in order:", khQ: "ស្តាប់ រួចចុចរៀបលំដាប់ ១ ២ ៣៖", events: ["Does her homework", "Has dinner at 5:45", "Watches TV with family"], exp: "Order: Homework -> Dinner -> Watches TV.", khExp: "ធ្វើកិច្ចការផ្ទះ -> ញ៉ាំអាហារល្ងាច -> មើលទូរទស្សន៍" },
+  { type: "listen_order", audio: "First, we drive a van to the market. Next, we take a tuk tuk to a restaurant. Finally, we walk by the river.", q: "Listen and put the 3 events in order:", khQ: "ស្តាប់ រួចចុចរៀបលំដាប់ ១ ២ ៣៖", events: ["Drive a van to the market", "Take a tuk tuk to a restaurant", "Walk by the river"], exp: "Order: Market -> Restaurant -> River.", khExp: "ទៅផ្សារ -> ទៅភោជនីយដ្ឋាន -> ដើរមាត់ទន្លេ" }
+];
+
+// LEVEL 6: Kampong Luong Floating Village (Reading A2-B1 — 3 texts of 95–115 words, 16 questions total)
+const L6_PASSAGES = {
+  p1: {
+    title: "Transport Around Town",
+    text: "In our town, people use many different vehicles every week. Richard always drives a car to work from Monday to Saturday. Somnang often drives a van to the market in the morning. Kosal doesn't drive a car or a truck; he sometimes rides a scooter to school. Lynn rarely takes a tuk tuk to a restaurant, and she often takes a bus to Phnom Penh on the weekend. Channy never rides a bike to school because she usually walks with her sister. How do you travel every day?"
+  },
+  p2: {
+    title: "Daily Routines of Friends",
+    text: "Tim, Lynn, Kosal, Channy, Richard, and Leakhana have busy routines. Tim and Lynn usually eat breakfast together at half past six. They often eat fruit before they go to school. Richard doesn't like early mornings, so he rarely gets up before 6:30. After school, Kosal and Channy do their homework before dinner. In the evenings, they often watch TV, but sometimes they talk or play games with their family. Leakhana likes to sleep for a long time, so she occasionally goes to bed at quarter past nine."
+  },
+  p3: {
+    title: "Work and Weekend Plans",
+    text: "Vicki doesn't work at the market; she works at the school. She always rides her motorbike before seven o'clock. Her students have different habits at home. Kosal doesn't get up at six o'clock; he gets up at half past six and has breakfast before he has a shower. Leakhana and Somnang don't watch TV in the morning; they usually watch TV in the evening after dinner. On Saturday, Channy sometimes rides a bike to a football match, while Kosal and Tim never walk to the pagoda because it is very far."
+  }
+};
+
+const L6_POOL = [
+  { type: "read_mc", pid: "p1", skill: "Main Idea", q: "What is the main idea of this text?", khQ: "តើអត្ថបទនេះនិយាយអំពីអ្វី?", opts: ["How different people travel each week", "How to buy a new car", "Where to eat in Phnom Penh", "A football match at school"], ans: "How different people travel each week", exp: "The text describes the vehicles different people use.", khExp: "អត្ថបទនិយាយពីការធ្វើដំណើររបស់មនុស្សផ្សេងៗ" },
+  { type: "read_mc", pid: "p1", skill: "True / False", q: "True or False: Richard always drives a car from Monday to Saturday.", khQ: "ពិត ឬ មិនពិត?", opts: ["True (ពិត)", "False (មិនពិត)"], ans: "True (ពិត)", exp: "The text says Richard always drives a car Mon–Sat.", khExp: "ពិត — អត្ថបទប្រាប់ថា Richard always drives a car" },
+  { type: "read_mc", pid: "p1", skill: "True / False", q: "True or False: Channy always rides a bike to school.", khQ: "ពិត ឬ មិនពិត?", opts: ["False (មិនពិត)", "True (ពិត)"], ans: "False (មិនពិត)", exp: "Channy NEVER rides a bike to school; she usually walks.", khExp: "មិនពិត — នាងមិនដែលជិះកង់ទៅសាលាទេ" },
+  { type: "read_mc", pid: "p1", skill: "Detail", q: "How does Lynn often go to Phnom Penh?", khQ: "តើ Lynn ទៅភ្នំពេញតាមអ្វី?", opts: ["She takes a bus.", "She drives a van.", "She rides a scooter.", "She walks."], ans: "She takes a bus.", exp: "Text: 'she often takes a bus to Phnom Penh'.", khExp: "នាងជិះឡានក្រុងទៅភ្នំពេញ" },
+  { type: "read_mc", pid: "p1", skill: "Word Meaning", q: "In the text, what does 'vehicles' mean?", khQ: "តើពាក្យ 'vehicles' មានន័យដូចម្តេច?", opts: ["Machines used for transport", "Places to buy food", "Days of the week", "Games with family"], ans: "Machines used for transport", exp: "Vehicles = cars, vans, buses, bikes, scooters, etc.", khExp: "vehicles = យានជំនិះសម្រាប់ដឹកជញ្ជូន" },
+  { type: "read_mc", pid: "p2", skill: "Main Idea", q: "What is the main idea of this passage?", khQ: "តើអត្ថបទនេះនិយាយអំពីអ្វី?", opts: ["The daily routines of six friends", "How to drive a van", "A trip to the river", "Buying fruit at the market"], ans: "The daily routines of six friends", exp: "It describes breakfast, waking up, TV, and bedtime routines.", khExp: "និយាយពីទម្លាប់ប្រចាំថ្ងៃរបស់មិត្តភក្តិ ៦ នាក់" },
+  { type: "read_mc", pid: "p2", skill: "Detail", q: "Why does Richard rarely get up before 6:30?", khQ: "ហេតុអ្វី Richard កម្រក្រោកមុនម៉ោង 6:30?", opts: ["He doesn't like early mornings.", "He works at night.", "He takes a bus.", "He plays football."], ans: "He doesn't like early mornings.", exp: "Text: 'Richard doesn't like early mornings'.", khExp: "ព្រោះគាត់មិនចូលចិត្តពេលព្រឹកព្រលឹម" },
+  { type: "read_mc", pid: "p2", skill: "True / False", q: "True or False: Tim and Lynn usually eat breakfast at 6:30.", khQ: "ពិត ឬ មិនពិត?", opts: ["True (ពិត)", "False (មិនពិត)"], ans: "True (ពិត)", exp: "Half past six is 6:30.", khExp: "ពិត — half past six គឺម៉ោង 6:30" },
+  { type: "read_mc", pid: "p2", skill: "Detail", q: "When do Kosal and Channy do their homework?", khQ: "តើ Kosal និង Channy ធ្វើកិច្ចការផ្ទះពេលណា?", opts: ["Before dinner", "At 6:30 am", "At 9:15 pm", "At breakfast"], ans: "Before dinner", exp: "Text: 'they do their homework before dinner'.", khExp: "ពួកគេធ្វើកិច្ចការផ្ទះមុនអាហារពេលល្ងាច" },
+  { type: "read_mc", pid: "p2", skill: "Word Meaning", q: "What does 'occasionally' mean for Leakhana?", khQ: "តើ 'occasionally' មានន័យដូចម្តេច?", opts: ["Not often, a little bit", "Every single night", "Zero times (never)", "Always at 6:30"], ans: "Not often, a little bit", exp: "Occasionally = not often, but a little bit.", khExp: "occasionally = ម្តងម្កាល" },
+  { type: "read_mc", pid: "p3", skill: "Main Idea", q: "What is this text mainly about?", khQ: "តើអត្ថបទនេះនិយាយអំពីអ្វី?", opts: ["Vicki's work and her students' habits", "A new restaurant in town", "How to fix a motorbike", "Driving a truck to the river"], ans: "Vicki's work and her students' habits", exp: "It describes where Vicki works and what her students do.", khExp: "និយាយពីការងាររបស់ Vicki និងទម្លាប់សិស្ស" },
+  { type: "read_mc", pid: "p3", skill: "True / False", q: "True or False: Vicki works at the market.", khQ: "ពិត ឬ មិនពិត?", opts: ["False (មិនពិត)", "True (ពិត)"], ans: "False (មិនពិត)", exp: "Vicki doesn't work at the market; she works at the school.", khExp: "មិនពិត — នាងធ្វើការនៅសាលារៀន" },
+  { type: "read_mc", pid: "p3", skill: "Detail", q: "What does Kosal do BEFORE he has a shower?", khQ: "តើ Kosal ធ្វើអ្វីមុនពេលងូតទឹក?", opts: ["He has breakfast.", "He watches TV.", "He rides a bike.", "He goes to the pagoda."], ans: "He has breakfast.", exp: "Text: 'has breakfast before he has a shower'.", khExp: "គាត់ញ៉ាំអាហារពេលព្រឹកមុនងូតទឹក" },
+  { type: "read_mc", pid: "p3", skill: "Detail", q: "Why do Kosal and Tim never walk to the pagoda?", khQ: "ហេតុអ្វី Kosal និង Tim មិនដែលដើរទៅវត្ត?", opts: ["Because it is very far", "Because they have no shoes", "Because they work at school", "Because they watch TV"], ans: "Because it is very far", exp: "Text: 'never walk to the pagoda because it is very far'.", khExp: "ព្រោះវត្តនៅឆ្ងាយណាស់" },
+  { type: "read_mc", pid: "p3", skill: "True / False", q: "True or False: Leakhana and Somnang watch TV in the morning.", khQ: "ពិត ឬ មិនពិត?", opts: ["False (មិនពិត)", "True (ពិត)"], ans: "False (មិនពិត)", exp: "They don't watch TV in the morning; they watch in the evening.", khExp: "មិនពិត — ពួកគេមើលនៅពេលល្ងាច" },
+  { type: "read_mc", pid: "p3", skill: "Word Meaning", q: "In the text, 'habits' is closest in meaning to:", khQ: "តើពាក្យ 'habits' មានន័យជិតនឹងពាក្យណា?", opts: ["Things you regularly do", "Types of buses", "School teachers", "Early mornings"], ans: "Things you regularly do", exp: "Habits are daily routines and regular activities.", khExp: "habits = ទម្លាប់ដែលធ្វើជាប្រចាំ" }
+];
+
+/* ==========================================================================
+   PRE-TEST (FORM A) & POST-TEST (FORM B)
+   Each: 25 Qs x 2 pts = 50 pts (5 Vocab, 5 Grammar, 5 Reading, 5 Listening, 5 Writing)
+   Difficulty: 12 A1 + 10 A2 + 3 B1 = 25 Qs in BOTH forms!
+   ========================================================================== */
+const TEST_SECTIONS = [
+  { key: "vocab", name: "Section 1: Vocabulary", kh: "ផ្នែកទី ១៖ វាក្យសព្ទ", instEn: "Choose the best transport or frequency word.", instKh: "ជ្រើសពាក្យដឹកជញ្ជូន ឬភាពញឹកញាប់ត្រឹមត្រូវ។", exQ: "Example: Which vehicle has two wheels with pedals? → bike (កង់)" },
+  { key: "grammar", name: "Section 2: Grammar", kh: "ផ្នែកទី ២៖ វេយ្យាករណ៍", instEn: "Choose the correct Present Simple form or adverb position.", instKh: "ជ្រើសទម្រង់ Present Simple ឬទីតាំងគុណកិរិយាត្រឹមត្រូវ។", exQ: "Example: How often ___ Lynn take a bus? → does" },
+  { key: "reading", name: "Section 3: Reading", kh: "ផ្នែកទី ៣៖ ការអាន", instEn: "Read the short text carefully and answer 5 questions.", instKh: "អានអត្ថបទខ្លីដោយប្រុងប្រយ័ត្ន រួចឆ្លើយ ៥ សំណួរ។", exQ: "Example: Read 'He always rides a bike.' → True, he rides every day." },
+  { key: "listening", name: "Section 4: Listening", kh: "ផ្នែកទី ៤៖ ការស្តាប់", instEn: "Listen carefully (max 2 plays per question) and choose the answer.", instKh: "ស្តាប់ដោយប្រុងប្រយ័ត្ន (ស្តាប់បានច្រើនបំផុត ២ ដង) រួចជ្រើសចម្លើយ។", exQ: "Example: Audio 'Richard drives a car.' → car" },
+  { key: "writing", name: "Section 5: Guided Writing", kh: "ផ្នែកទី ៥៖ ការសរសេរ", instEn: "Put the words in order or type the missing word.", instKh: "រៀបពាក្យតាមលំដាប់ ឬវាយពាក្យដែលបាត់។", exQ: "Example: [I / always / walk.] → I always walk." }
+];
+
+const PRE_TEST_DATA = {
+  form: "A",
+  activity: "0-Pre-test",
+  readingText: "Somnang lives near the town market. He usually gets up at six o'clock and eats fruit for breakfast. He doesn't drive a car to school; he always rides his bike. Sometimes his mother takes a tuk tuk to the market, and his father often drives a van to Phnom Penh. In the afternoon, Somnang rarely plays games because he does his homework before dinner. His family usually has dinner at quarter to six. On Sunday, they occasionally walk to the pagoda together.",
+  sections: {
+    vocab: [
+      { diff: "A1", type: "mc", q: "Which word means 'រថយន្ត (ឡាន)'?", opts: ["car", "bike", "bus", "tuk tuk"], ans: "car" },
+      { diff: "A1", type: "mc", q: "We ___ a bus to Phnom Penh.", opts: ["take", "drive", "ride", "walk"], ans: "take" },
+      { diff: "A1", type: "mc", q: "Which adverb means 100% (every time)?", opts: ["always", "sometimes", "rarely", "never"], ans: "always" },
+      { diff: "A1", type: "mc", q: "We ___ a scooter to school.", opts: ["ride", "drive", "take", "eat"], ans: "ride" },
+      { diff: "A2", type: "mc", q: "A car, a bus, or a bike is a ___.", opts: ["vehicle", "market", "pagoda", "routine"], ans: "vehicle" }
+    ],
+    grammar: [
+      { diff: "A1", type: "mc", q: "How often ___ you ride a bike?", opts: ["do", "does", "is", "are"], ans: "do" },
+      { diff: "A1", type: "mc", q: "Richard ___ drives a car.", opts: ["always", "don't", "does", "not"], ans: "always" },
+      { diff: "A2", type: "mc", q: "Vicki ___ work at the market. She works at the school.", opts: ["doesn't", "don't", "isn't", "not"], ans: "doesn't" },
+      { diff: "A2", type: "mc", q: "Which sentence has the right word order?", opts: ["Kosal sometimes rides a scooter.", "Kosal rides sometimes a scooter.", "Sometimes rides Kosal a scooter.", "Kosal sometimes ride a scooter."], ans: "Kosal sometimes rides a scooter." },
+      { diff: "B1", type: "mc", q: "Choose the correct negative sentence with an adverb:", opts: ["I don't usually drive a car to school.", "I usually don't drives a car to school.", "I doesn't usually drive a car to school.", "I don't drive usually a car to school."], ans: "I don't usually drive a car to school." }
+    ],
+    reading: [
+      { diff: "A1", type: "read_mc", q: "How does Somnang go to school?", opts: ["He rides his bike.", "He drives a car.", "He takes a tuk tuk.", "He drives a van."], ans: "He rides his bike." },
+      { diff: "A1", type: "read_mc", q: "What does Somnang eat for breakfast?", opts: ["Fruit", "Rice", "Fish", "Bread"], ans: "Fruit" },
+      { diff: "A2", type: "read_mc", q: "What time does his family usually have dinner?", opts: ["5:45", "6:00", "6:30", "5:00"], ans: "5:45" },
+      { diff: "A2", type: "read_mc", q: "Why does Somnang rarely play games in the afternoon?", opts: ["He does his homework before dinner.", "He drives a van to Phnom Penh.", "He goes to the market.", "He sleeps until evening."], ans: "He does his homework before dinner." },
+      { diff: "B1", type: "read_mc", q: "Which statement is TRUE about Somnang's family?", opts: ["They occasionally walk to the pagoda on Sunday.", "His father always takes a tuk tuk to Phnom Penh.", "Somnang never does homework.", "His mother drives a van to school."], ans: "They occasionally walk to the pagoda on Sunday." }
+    ],
+    listening: [
+      { diff: "A1", type: "listen_mc", audio: "Channy never rides a bike.", q: "How often does Channy ride a bike?", opts: ["Never", "Always", "Often", "Sometimes"], ans: "Never" },
+      { diff: "A1", type: "listen_mc", audio: "We always drive a van to the market.", q: "Which vehicle do they use?", opts: ["A van", "A bus", "A scooter", "A tuk tuk"], ans: "A van" },
+      { diff: "A2", type: "listen_mc", audio: "Does Richard drive a truck? No, he doesn't. He rides a motorbike.", q: "What does Richard ride?", opts: ["A motorbike", "A truck", "A bike", "A car"], ans: "A motorbike" },
+      { diff: "A2", type: "listen_mc", audio: "Tim and Lynn usually eat breakfast together at half past six.", q: "When do Tim and Lynn usually eat breakfast?", opts: ["6:30", "6:00", "5:45", "9:15"], ans: "6:30" },
+      { diff: "B1", type: "listen_mc", audio: "Richard rarely gets up before six thirty because he doesn't like early mornings.", q: "Why does Richard rarely get up before 6:30?", opts: ["He doesn't like early mornings.", "He works at the market.", "He goes to bed at 9:15.", "He rides a bike."], ans: "He doesn't like early mornings." }
+    ],
+    writing: [
+      { diff: "A1", type: "build", q: "Put the words in order:", words: ["Lynn", "rarely", "takes", "a", "tuk tuk."], ans: "Lynn rarely takes a tuk tuk." },
+      { diff: "A1", type: "type", q: "Complete with ONE verb (drive / ride / take): We always ___ a car.", ans: "drive" },
+      { diff: "A2", type: "build", q: "Put the words in order:", words: ["How", "often", "does", "she", "walk?"], ans: "How often does she walk?" },
+      { diff: "A2", type: "type", q: "Complete with ONE word (don't / doesn't): Kosal ___ get up at 6:00.", ans: ["doesn't", "does not"] },
+      { diff: "A2", type: "build", q: "Put the words in order:", words: ["They", "often", "watch", "TV", "in", "the", "evening."], ans: "They often watch TV in the evening." }
+    ]
+  }
+};
+
+const POST_TEST_DATA = {
+  form: "B",
+  activity: "7-Post-test",
+  readingText: "Lynn lives with her family near the river. She doesn't ride a motorbike to school because she doesn't have one. She usually walks to school with her friend Channy. On Saturday, Lynn often takes a bus to Phnom Penh to visit her aunt. Her brother Tim always gets up before six o'clock and has breakfast before he has a shower. Tim never takes a tuk tuk; he rides his scooter to the football match. In the evening, Lynn and Tim sometimes watch TV, and they rarely go to bed after ten o'clock.",
+  sections: {
+    vocab: [
+      { diff: "A1", type: "mc", q: "Which word means 'ឡានក្រុង'?", opts: ["bus", "van", "scooter", "car"], ans: "bus" },
+      { diff: "A1", type: "mc", q: "We ___ a van to the market.", opts: ["drive", "ride", "take", "walk"], ans: "drive" },
+      { diff: "A1", type: "mc", q: "Which adverb means 0% (not at all)?", opts: ["never", "always", "often", "usually"], ans: "never" },
+      { diff: "A1", type: "mc", q: "We ___ a bike to a football match.", opts: ["ride", "drive", "take", "work"], ans: "ride" },
+      { diff: "A2", type: "mc", q: "Which adverb means 10% (almost never, negative sound)?", opts: ["rarely", "often", "always", "usually"], ans: "rarely" }
+    ],
+    grammar: [
+      { diff: "A1", type: "mc", q: "How often ___ Channy ride a bike?", opts: ["does", "do", "is", "are"], ans: "does" },
+      { diff: "A1", type: "mc", q: "Kosal and Tim ___ walk to the pagoda.", opts: ["never", "doesn't", "is", "does"], ans: "never" },
+      { diff: "A2", type: "mc", q: "Leakhana and Somnang ___ watch TV in the morning.", opts: ["don't", "doesn't", "isn't", "not"], ans: "don't" },
+      { diff: "A2", type: "mc", q: "Which sentence is grammatically correct?", opts: ["Somnang often drives a van.", "Somnang drives often a van.", "Somnang often drive a van.", "Often drives Somnang a van."], ans: "Somnang often drives a van." },
+      { diff: "B1", type: "mc", q: "Choose the correct negative sentence:", opts: ["He doesn't always go to bed before 11:30 pm.", "He don't always go to bed before 11:30 pm.", "He doesn't always goes to bed before 11:30 pm.", "He always doesn't goes to bed before 11:30 pm."], ans: "He doesn't always go to bed before 11:30 pm." }
+    ],
+    reading: [
+      { diff: "A1", type: "read_mc", q: "How does Lynn usually go to school?", opts: ["She walks with Channy.", "She rides a motorbike.", "She takes a bus.", "She drives a car."], ans: "She walks with Channy." },
+      { diff: "A1", type: "read_mc", q: "What does Tim ride to the football match?", opts: ["His scooter", "A tuk tuk", "A bus", "A truck"], ans: "His scooter" },
+      { diff: "A2", type: "read_mc", q: "When does Lynn often take a bus to Phnom Penh?", opts: ["On Saturday", "Every morning", "On Monday", "After 10 pm"], ans: "On Saturday" },
+      { diff: "A2", type: "read_mc", q: "What does Tim do BEFORE he has a shower?", opts: ["He has breakfast.", "He watches TV.", "He goes to Phnom Penh.", "He plays football."], ans: "He has breakfast." },
+      { diff: "B1", type: "read_mc", q: "Which statement is TRUE about Lynn and Tim?", opts: ["They rarely go to bed after 10 pm.", "Lynn always rides a motorbike to school.", "Tim often takes a tuk tuk.", "They live near the market."], ans: "They rarely go to bed after 10 pm." }
+    ],
+    listening: [
+      { diff: "A1", type: "listen_mc", audio: "Somnang often drives a van.", q: "How often does Somnang drive a van?", opts: ["Often", "Never", "Rarely", "Always"], ans: "Often" },
+      { diff: "A1", type: "listen_mc", audio: "I rarely take a tuk tuk to a restaurant.", q: "Which vehicle is mentioned?", opts: ["A tuk tuk", "A bike", "A car", "A bus"], ans: "A tuk tuk" },
+      { diff: "A2", type: "listen_mc", audio: "Does Vicki work at the market? No, she doesn't. She works at the school.", q: "Where does Vicki work?", opts: ["At the school", "At the market", "At a restaurant", "At the pagoda"], ans: "At the school" },
+      { diff: "A2", type: "listen_mc", audio: "We don't always have dinner at five o'clock. We usually have dinner at quarter to six.", q: "What time do they usually have dinner?", opts: ["5:45", "5:00", "6:30", "9:15"], ans: "5:45" },
+      { diff: "B1", type: "listen_mc", audio: "Leakhana occasionally goes to bed at nine fifteen because she likes to sleep for a long time.", q: "Why does Leakhana occasionally go to bed at 9:15?", opts: ["She likes to sleep for a long time.", "She gets up at 6:30.", "She doesn't watch TV.", "She takes a bus early."], ans: "She likes to sleep for a long time." }
+    ],
+    writing: [
+      { diff: "A1", type: "build", q: "Put the words in order:", words: ["Richard", "always", "drives", "a", "car."], ans: "Richard always drives a car." },
+      { diff: "A1", type: "type", q: "Complete with ONE verb (drive / ride / take): I rarely ___ a tuk tuk.", ans: "take" },
+      { diff: "A2", type: "build", q: "Put the words in order:", words: ["How", "often", "do", "we", "drive?"], ans: "How often do we drive?" },
+      { diff: "A2", type: "type", q: "Complete with ONE word (don't / doesn't): They ___ watch TV in the morning.", ans: ["don't", "do not"] },
+      { diff: "A2", type: "build", q: "Put the words in order:", words: ["Vicki", "doesn't", "work", "at", "the", "market."], ans: "Vicki doesn't work at the market." }
+    ]
+  }
+};
+
+/* ==========================================================================
+   LEVEL METADATA & STATE MANAGEMENT
+   ========================================================================== */
+const LEVELS = [
+  { id: 1, key: "l1", activity: "1-Vocabulary", title: "Orange Orchard", kh: "ចម្ការក្រូចពោធិ៍សាត់", diff: "A1", desc: "Flashcards & Vocab Match", pool: L1_POOL },
+  { id: 2, key: "l2", activity: "2-Sentences", title: "Marble Workshop", kh: "រោងជាងថ្មកែវ", diff: "A1-A2", desc: "Blanks, Sentences & Streak", pool: L2_POOL },
+  { id: 3, key: "l3", activity: "3-Challenge", title: "Town Market", kh: "ផ្សារពោធិ៍សាត់", diff: "A2", desc: "Fix Errors & Power-ups", pool: L3_POOL },
+  { id: 4, key: "l4", activity: "4-Speed", title: "River Boat Race", kh: "ប្រណាំងទូកស្ទឹងពោធិ៍សាត់", diff: "A2-B1", desc: "Timed Race & Speed Bonus", pool: L4_POOL },
+  { id: 5, key: "l5", activity: "5-Listening", title: "Cardamom Forest", kh: "ព្រៃភ្នំក្រវាញ", diff: "A2-B1", desc: "Listening & Event Order", pool: L5_POOL },
+  { id: 6, key: "l6", activity: "6-Reading", title: "Kampong Luong Village", kh: "ភូមិបណ្តែតទឹកកំពង់ហ្លួង", diff: "A2-B1", desc: "Reading Comprehension", pool: L6_POOL }
+];
+
+let currentUser = null; // { code, className, name }
+let progress = null;
+let session = null; // active level or test runtime
+
+function progressKey(u) {
+  return `pursat_${TOPIC_KEY}_${u.className}_${u.code}`;
+}
+
+function defaultProgress() {
+  return {
+    preTest: null, // { score, maxScore, skills:{vocab,grammar,reading,listening,writing}, date }
+    levels: {},    // { 1: { done, oranges, bestScore, bestAcc, points, certCode, date } }
+    postTest: null,
+    grandMastery: null // { certCode, totalScore, totalMax, totalPoints, avgAcc, date }
+  };
+}
+
+function loadProgress(u) {
+  try {
+    const raw = localStorage.getItem(progressKey(u));
+    if (raw) return Object.assign(defaultProgress(), JSON.parse(raw));
+  } catch (e) {}
+  return defaultProgress();
+}
+
+function saveProgress() {
+  if (!currentUser || !progress) return;
+  try { localStorage.setItem(progressKey(currentUser), JSON.stringify(progress)); } catch (e) {}
+}
+
+function saveCurrentUser(u) {
+  try {
+    if (u) localStorage.setItem("pursat_saved_student", JSON.stringify(u));
+    else localStorage.removeItem("pursat_saved_student");
+  } catch (e) {}
+}
+
+function loadSavedUser() {
+  try {
+    const raw = localStorage.getItem("pursat_saved_student");
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+/* ==========================================================================
+   UTILITY HELPERS
+   ========================================================================== */
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function shuffleDifferent(arr) {
+  if (arr.length <= 1) return arr.slice();
+  let res = shuffle(arr);
+  let tries = 0;
+  while (res.every((v, i) => v === arr[i]) && tries < 6) {
+    res = shuffle(arr);
+    tries++;
+  }
+  return res;
+}
+
+function normalizeCode(raw) {
+  const kh = "០១២៣៤៥៦៧៨៩";
+  return String(raw || "")
+    .replace(/[០-៩]/g, c => String(kh.indexOf(c)))
+    .replace(/\s+/g, "");
+}
+
+function genCertCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "PSH-7B-";
+  for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+
+function todayStr() {
+  return new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+}
+
+function showScreen(id) {
+  TTS.stop();
+  clearTimer();
+  closeFeedback();
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  const isLogin = id === "loginScreen";
+  document.getElementById("topBar").style.display = isLogin ? "none" : "flex";
+  document.getElementById("backMapBtn").style.display = (id === "playScreen" || id === "summaryScreen") ? "inline-flex" : "none";
+  window.scrollTo(0, 0);
+}
+
+function openModal(html) {
+  document.getElementById("modalBox").innerHTML = html;
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+
+function showInfoModal(title, bodyHtml) {
+  openModal(`
+    <h2 style="font-size:21px;color:var(--blue-dark);">${title}</h2>
+    <div style="font-size:16px;line-height:1.45;">${bodyHtml}</div>
+    <button class="btn btn-primary btn-block" onclick="closeModal()">OK / <span class="kh">យល់ព្រម</span></button>
+  `);
+}
+
+function fitHeaderName(name) {
+  const el = document.getElementById("hdrName");
+  el.textContent = name;
+  const len = String(name || "").length;
+  el.style.fontSize = len > 32 ? "10.5px" : len > 24 ? "12px" : len > 18 ? "13.5px" : "15px";
+}
+
+function launchCelebration() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const layer = document.getElementById("celebrationLayer");
+  layer.innerHTML = "";
+  const colors = ["#FF8A1F", "#2E8B57", "#FFC531", "#1B6CA8", "#E04F5F"];
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement("div");
+    d.className = "fall-item";
+    d.style.left = Math.random() * 94 + "vw";
+    d.style.animationDelay = (Math.random() * 0.9) + "s";
+    d.style.animationDuration = (2.1 + Math.random() * 1.2) + "s";
+    if (i % 3 === 0) {
+      d.innerHTML = getOrangeSVG(true, 26);
+    } else {
+      d.style.width = "12px"; d.style.height = "12px";
+      d.style.borderRadius = i % 2 ? "50%" : "3px";
+      d.style.background = colors[i % colors.length];
+    }
+    layer.appendChild(d);
+  }
+  setTimeout(() => { layer.innerHTML = ""; }, 4200);
+}
+
+/* ==========================================================================
+   LOGIN FLOW (SECTION 2)
+   ========================================================================== */
+function setLoginMsg(text, type = "err") {
+  const el = document.getElementById("loginMsg");
+  if (!text) { el.className = "status-msg"; el.textContent = ""; return; }
+  el.className = `status-msg show ${type}`;
+  el.innerHTML = text;
+}
+
+function setupLoginUI() {
+  document.getElementById("loginGecko").innerHTML = getGeckoSVG("happy");
+  const classSel = document.getElementById("classSelect");
+  const otherInp = document.getElementById("otherClassInput");
+  const codeInp = document.getElementById("codeInput");
+
+  classSel.addEventListener("change", () => {
+    otherInp.style.display = classSel.value === "Other" ? "block" : "none";
+    if (classSel.value === "Other") otherInp.focus();
+  });
+
+  codeInp.addEventListener("input", () => {
+    codeInp.value = normalizeCode(codeInp.value);
+  });
+
+  document.getElementById("keypad").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-k]");
+    if (!btn) return;
+    sfxClick();
+    const k = btn.dataset.k;
+    let cur = normalizeCode(codeInp.value);
+    if (k === "CLR") cur = "";
+    else if (k === "DEL") cur = cur.slice(0, -1);
+    else if (cur.length < 6) cur += k;
+    codeInp.value = cur;
+  });
+
+  document.getElementById("loginSubmitBtn").addEventListener("click", handleLoginSubmit);
+}
+
+async function handleLoginSubmit() {
+  sfxClick();
+  const classSel = document.getElementById("classSelect");
+  const otherInp = document.getElementById("otherClassInput");
+  const codeInp = document.getElementById("codeInput");
+  const btn = document.getElementById("loginSubmitBtn");
+
+  const className = classSel.value === "Other" ? otherInp.value.trim() : classSel.value;
+  const code = normalizeCode(codeInp.value);
+
+  if (!className) {
+    setLoginMsg("Please enter your classroom. / <span class='kh'>សូមបញ្ចូលថ្នាក់រៀនរបស់អ្នក។</span>");
+    return;
+  }
+  if (!code) {
+    setLoginMsg("Please enter your 6-digit student code. / <span class='kh'>សូមបញ្ចូលលេខកូដសិស្ស ៦ ខ្ទង់។</span>");
+    return;
+  }
+
+  btn.disabled = true;
+  setLoginMsg("Checking with teacher's list... / <span class='kh'>កំពុងពិនិត្យលេខកូដ...</span>", "info");
+
+  const res = await login(className, code);
+  btn.disabled = false;
+
+  if (!res.ok) {
+    setLoginMsg("Connect to the internet and try again.<br><span class='kh'>សូមភ្ជាប់អ៊ីនធឺណិត រួចសាកល្បងម្តងទៀត។</span>", "err");
+    return;
+  }
+  if (!res.found) {
+    setLoginMsg("Code not found. Check your class and code, or ask your teacher.<br><span class='kh'>រកមិនឃើញលេខកូដទេ។ សូមពិនិត្យថ្នាក់ និងកូដ ឬសួរគ្រូរបស់អ្នក។</span>", "err");
+    return;
+  }
+
+  setLoginMsg("");
+  const confirmedClass = res.className || className;
+  const confirmedName = res.name || "Student";
+  const modalNameSize = confirmedName.length > 26 ? "15px" : confirmedName.length > 18 ? "17px" : "20px";
+
+  openModal(`
+    <div style="text-align:center;">
+      <div style="width:74px;height:74px;margin:0 auto 8px;">${getGeckoSVG("cheer")}</div>
+      <h2 style="font-size:20px;">Confirm Student / <span class="kh">បញ្ជាក់ឈ្មោះសិស្ស</span></h2>
+      <p style="font-size:18px;margin:10px 0;">
+        Are you <strong class="kh" style="color:var(--blue-dark);font-size:${modalNameSize};white-space:nowrap;">${escapeHtml(confirmedName)}</strong>, class <strong>${escapeHtml(confirmedClass)}</strong>?
+      </p>
+      <p class="kh" style="font-size:15px;color:var(--ink-soft);margin:0 0 14px;">
+        តើអ្នកគឺ ${escapeHtml(confirmedName)} ថ្នាក់ ${escapeHtml(confirmedClass)} មែនទេ?
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="btn btn-outline" id="confirmNoBtn">No / <span class="kh">ទេ</span></button>
+        <button class="btn btn-green" id="confirmYesBtn">Yes / <span class="kh">បាទ/ចាស</span></button>
+      </div>
+    </div>
+  `);
+
+  document.getElementById("confirmNoBtn").onclick = () => { closeModal(); codeInp.focus(); };
+  document.getElementById("confirmYesBtn").onclick = () => {
+    closeModal();
+    completeLogin({ code, className: confirmedClass, name: confirmedName });
+  };
+}
+
+function completeLogin(user) {
+  currentUser = user;
+  saveCurrentUser(user);
+  progress = loadProgress(user);
+  fitHeaderName(user.name);
+  document.getElementById("hdrClass").textContent = user.className;
+  renderMap();
+  showScreen("mapScreen");
+}
+
+function logoutStudent(msg = "") {
+  session = null;
+  currentUser = null;
+  progress = null;
+  saveCurrentUser(null);
+  document.getElementById("codeInput").value = "";
+  setLoginMsg(msg, msg ? "err" : "info");
+  showScreen("loginScreen");
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+/* ==========================================================================
+   MAP RENDERING — "A JOURNEY ACROSS PURSAT"
+   ========================================================================== */
+function isLevelUnlocked(lvlId) {
+  if (!progress || !progress.preTest) return false;
+  if (lvlId === 1) return true;
+  return !!(progress.levels[lvlId - 1] && progress.levels[lvlId - 1].done);
+}
+
+function isPostTestUnlocked() {
+  return !!(progress && progress.levels[6] && progress.levels[6].done);
+}
+
+function isGrandUnlocked() {
+  return isPostTestUnlocked() && !!(progress && progress.postTest);
+}
+
+function renderMap() {
+  document.getElementById("mapGecko").innerHTML = getGeckoSVG("happy");
+  let oranges = 0;
+  for (let i = 1; i <= 6; i++) oranges += (progress.levels[i]?.oranges || 0);
+  document.getElementById("totalOranges").textContent = oranges;
+
+  const nextHint = !progress.preTest
+    ? "Start at the Pre-test Gate! / ចាប់ផ្តើមពីខ្លោងទ្វារតេស្តដំបូង!"
+    : !isPostTestUnlocked()
+    ? "Keep exploring Pursat to earn oranges! / បន្តដំណើរដើម្បីទទួលក្រូចពោធិ៍សាត់!"
+    : !progress.postTest
+    ? "Take the Post-test to see your growth! / ធ្វើតេស្តបញ្ចប់ដើម្បីមើលការរីកចម្រើន!"
+    : "Grand Mastery unlocked! Amazing work! / អបអរសាទរ! អ្នកទទួលបានវិញ្ញាបនបត្រឆ្នើម!";
+  document.getElementById("mapGeckoText").textContent = nextHint;
+
+  const path = document.getElementById("journeyPath");
+  path.innerHTML = "";
+
+  // 1. Pre-test Gate
+  const preDone = !!progress.preTest;
+  path.appendChild(makeNode({
+    classes: `center-gate gate-node ${preDone ? "done" : "unlocked"}`,
+    icon: STOP_ICONS.pre,
+    tag: "Start Gate • Form A",
+    title: "Pre-test (តេស្តមុនរៀន)",
+    sub: preDone ? `Completed: ${progress.preTest.score}/50 pts` : "Not a mark — shows how much you will grow!",
+    rightHtml: preDone ? `<span style="font-weight:800;color:var(--green);">✓ ${progress.preTest.score}/50</span>` : `<span style="font-weight:800;color:var(--orange-dark);">GO →</span>`,
+    onClick: () => preDone ? showTestReviewFromMap("pre") : startTestIntro(PRE_TEST_DATA)
+  }));
+
+  // 2. Six Pursat Stops
+  LEVELS.forEach(lv => {
+    const st = progress.levels[lv.id];
+    const unlocked = isLevelUnlocked(lv.id);
+    const done = !!(st && st.done);
+    const orangesHtml = [1, 2, 3].map(n => getOrangeSVG(done && st.oranges >= n, 18)).join("");
+    const rightHtml = !unlocked
+      ? `<span style="font-size:20px;">🔒</span>`
+      : `<div class="oranges-row">${orangesHtml}</div>${done ? `<button type="button" class="cert-mini-btn" data-cert="${lv.id}">🏆 Cert</button>` : `<span style="font-size:13px;font-weight:800;color:var(--orange-dark);">Play →</span>`}`;
+
+    const node = makeNode({
+      classes: done ? "done" : unlocked ? "unlocked" : "locked",
+      icon: STOP_ICONS[lv.key],
+      tag: `Level ${lv.id} • ${lv.diff}`,
+      title: `${lv.title}`,
+      sub: `${lv.kh} • ${lv.desc}`,
+      rightHtml,
+      onClick: (e) => {
+        if (e.target.closest("[data-cert]")) {
+          e.stopPropagation();
+          showSavedLevelCert(lv.id);
+          return;
+        }
+        if (!unlocked) {
+          sfxWrong();
+          showInfoModal("Stop Locked / ជាប់សោ", "Finish the previous stop first to unlock this Pursat landmark!<br><span class='kh'>សូមបញ្ចប់ដំណាក់កាលមុនជាមុនសិន!</span>");
+          return;
+        }
+        startLevel(lv.id);
+      }
+    });
+    path.appendChild(node);
+  });
+
+  // 3. Post-test Gate
+  const postUnlocked = isPostTestUnlocked();
+  const postDone = !!progress.postTest;
+  path.appendChild(makeNode({
+    classes: `center-gate gate-node ${postDone ? "done" : postUnlocked ? "unlocked" : "locked"}`,
+    icon: STOP_ICONS.post,
+    tag: "End Gate • Form B",
+    title: "Post-test (តេស្តបញ្ចប់)",
+    sub: postDone ? `Completed: ${progress.postTest.score}/50 pts` : postUnlocked ? "Ready! Show your growth!" : "Unlock after Level 6",
+    rightHtml: !postUnlocked ? `<span style="font-size:20px;">🔒</span>` : postDone ? `<span style="font-weight:800;color:var(--green);">✓ ${progress.postTest.score}/50</span>` : `<span style="font-weight:800;color:var(--orange-dark);">GO →</span>`,
+    onClick: () => {
+      if (!postUnlocked) {
+        sfxWrong();
+        showInfoModal("Gate Locked / ខ្លោងទ្វារជាប់សោ", "Complete all 6 Pursat stops first.<br><span class='kh'>សូមបញ្ចប់ទាំង ៦ កម្រិតជាមុនសិន។</span>");
+        return;
+      }
+      postDone ? showTestReviewFromMap("post") : startTestIntro(POST_TEST_DATA);
+    }
+  }));
+
+  // 4. Grand Mastery Certificate
+  const grandUnlocked = isGrandUnlocked();
+  path.appendChild(makeNode({
+    classes: `center-gate grand-node ${grandUnlocked ? "done" : "locked"}`,
+    icon: STOP_ICONS.grand,
+    tag: "Grand Mastery",
+    title: "Grand Mastery Certificate",
+    sub: grandUnlocked ? "Tap to view & download your Grand Certificate!" : "Complete all 6 levels + Post-test",
+    rightHtml: grandUnlocked ? `<span style="font-weight:800;color:var(--gold-dark);">🏆 OPEN</span>` : `<span style="font-size:20px;">🔒</span>`,
+    onClick: () => {
+      if (!grandUnlocked) {
+        sfxWrong();
+        showInfoModal("Grand Mastery Locked", "Finish all 6 levels and the Post-test to earn your Grand Mastery Certificate.<br><span class='kh'>បញ្ចប់ទាំង ៦ កម្រិត និងតេស្តបញ្ចប់ដើម្បីទទួលវិញ្ញាបនបត្រឆ្នើម។</span>");
+        return;
+      }
+      openGrandMastery();
+    }
+  }));
+}
+
+function makeNode({ classes, icon, tag, title, sub, rightHtml, onClick }) {
+  const el = document.createElement("div");
+  el.className = `map-node ${classes}`;
+  el.setAttribute("role", "button");
+  el.tabIndex = 0;
+  el.innerHTML = `
+    <div class="node-icon">${icon}</div>
+    <div class="node-body">
+      <div class="node-tag">${tag}</div>
+      <div class="node-title">${title}</div>
+      <div class="node-sub kh">${sub}</div>
+    </div>
+    <div class="node-right">${rightHtml}</div>
+  `;
+  el.addEventListener("click", onClick);
+  el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") onClick(e); });
+  return el;
+}
+
+/* ==========================================================================
+   PRACTICE LEVELS ENGINE (LEVELS 1–6)
+   ========================================================================== */
+let timerInterval = null;
+function clearTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function startLevel(levelId) {
+  sfxClick();
+  const lv = LEVELS.find(l => l.id === levelId);
+  // Pick 8 random questions from the 16-item pool while guaranteeing every task type appears
+  let picked = [];
+  if (levelId === 1) {
+    picked = shuffle([
+      ...shuffle(lv.pool.slice(0, 8)).slice(0, 4),
+      ...shuffle(lv.pool.slice(8, 16)).slice(0, 4)
+    ]);
+  } else if (levelId === 2) {
+    picked = shuffle([
+      ...shuffle(lv.pool.filter(q => q.type === "mc")).slice(0, 4),
+      ...shuffle(lv.pool.filter(q => q.type === "build")).slice(0, 4)
+    ]);
+  } else if (levelId === 3) {
+    picked = shuffle([
+      ...shuffle(lv.pool.filter(q => q.badge === "Find & Fix")).slice(0, 4),
+      ...shuffle(lv.pool.filter(q => q.badge === "In Context")).slice(0, 4)
+    ]);
+  } else if (levelId === 5) {
+    picked = shuffle([
+      ...shuffle(lv.pool.filter(q => q.type === "listen_mc")).slice(0, 3),
+      ...shuffle(lv.pool.filter(q => q.type === "listen_type")).slice(0, 3),
+      ...shuffle(lv.pool.filter(q => q.type === "listen_order")).slice(0, 2)
+    ]);
+  } else if (levelId === 6) {
+    const bySkill = (s) => shuffle(lv.pool.filter(q => q.skill === s));
+    picked = shuffle([
+      ...bySkill("Main Idea").slice(0, 2),
+      ...bySkill("True / False").slice(0, 2),
+      ...bySkill("Detail").slice(0, 2),
+      ...bySkill("Word Meaning").slice(0, 2)
+    ]);
+  } else {
+    picked = shuffle(lv.pool).slice(0, 8);
+  }
+
+  const chosen = picked.map((item, idx) => ({
+    ...item,
+    uid: idx,
+    firstTry: true,
+    opts: item.opts ? shuffle(item.opts) : null,
+    shuffledWords: item.words ? shuffleDifferent(item.words) : null,
+    shuffledEvents: item.events ? shuffleDifferent(item.events) : null
+  }));
+
+  session = {
+    mode: "level",
+    level: lv,
+    startTime: Date.now(),
+    queue: chosen,
+    totalUnique: chosen.length,
+    completedCount: 0,
+    firstTryCorrect: 0,
+    points: 0,
+    streak: 0,
+    bestStreak: 0,
+    p5050: 2,
+    pSaver: 1,
+    saverArmed: false,
+    timeLeft: 18,
+    locked: false
+  };
+
+  showScreen("playScreen");
+  if (levelId === 1) {
+    renderFlashcardsWarmup(0);
+  } else {
+    renderLevelQuestion();
+  }
+}
+
+/* --- LEVEL 1 FLASHCARDS WARM-UP WITH 3D FLIP --- */
+function renderFlashcardsWarmup(idx) {
+  const fc = FLASHCARDS[idx];
+  const shell = document.getElementById("playShell");
+  shell.innerHTML = `
+    <div class="hud-bar">
+      <span class="hud-pill">🍊 Flashcards ${idx + 1}/${FLASHCARDS.length}</span>
+      <div class="prog-track"><div class="prog-fill" style="width:${((idx + 1) / FLASHCARDS.length) * 100}%"></div></div>
+      <button class="btn btn-primary btn-sm" id="skipFcBtn">Quiz →</button>
+    </div>
+
+    <div class="gecko-row">
+      <div class="gecko-avatar">${getGeckoSVG("happy")}</div>
+      <div class="gecko-bubble">Tap the card to flip! Study before the Orange Orchard quiz.
+        <span class="kh-sub kh">ចុចលើកាតដើម្បីត្រឡប់មើលន័យជាភាសាខ្មែរ!</span>
+      </div>
+    </div>
+
+    <div class="flashcard-scene" id="fcScene">
+      <div class="flashcard-inner" id="fcInner">
+        <div class="flashcard-face">
+          <span class="q-badge">English • Tap to flip</span>
+          <div style="font-family:var(--font-title);font-size:34px;font-weight:800;color:var(--blue-dark);margin-top:8px;">${escapeHtml(fc.en)}</div>
+          <div style="font-size:18px;color:var(--ink-soft);margin-top:4px;">${escapeHtml(fc.ipa)}</div>
+          <div style="font-size:13px;color:var(--orange-dark);margin-top:12px;font-weight:800;">👆 Tap card / ចុចត្រឡប់</div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <span class="q-badge" style="background:#E3F5E9;color:var(--green-dark);">Khmer Meaning</span>
+          <div class="kh" style="font-size:26px;font-weight:700;color:var(--green-dark);margin-top:8px;">${escapeHtml(fc.kh)}</div>
+          <div style="font-size:16px;color:var(--ink);margin-top:10px;font-weight:700;">"${escapeHtml(fc.ex)}"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="audio-bar">
+      <button class="audio-btn" id="fcListen">🔊 Listen</button>
+      <button class="audio-btn" id="fcSlow">🐢 Slow</button>
+      <button class="audio-btn stop-btn" id="fcStop">⏹ Stop</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="btn btn-outline" id="fcPrev" ${idx === 0 ? "disabled" : ""}>← Back</button>
+      <button class="btn btn-green" id="fcNext">${idx === FLASHCARDS.length - 1 ? "Start Quiz →" : "Next Card →"}</button>
+    </div>
+  `;
+
+  document.getElementById("fcScene").onclick = () => {
+    sfxClick();
+    document.getElementById("fcInner").classList.toggle("flipped");
+  };
+  document.getElementById("fcListen").onclick = () => TTS.speak(`${fc.en}. ${fc.ex}`, 0.9);
+  document.getElementById("fcSlow").onclick = () => TTS.speak(`${fc.en}. ${fc.ex}`, 0.65);
+  document.getElementById("fcStop").onclick = () => TTS.stop();
+  document.getElementById("fcPrev").onclick = () => { sfxClick(); renderFlashcardsWarmup(idx - 1); };
+  document.getElementById("fcNext").onclick = () => {
+    sfxClick();
+    if (idx === FLASHCARDS.length - 1) renderLevelQuestion();
+    else renderFlashcardsWarmup(idx + 1);
+  };
+  document.getElementById("skipFcBtn").onclick = () => { sfxClick(); renderLevelQuestion(); };
+}
+
+/* --- RENDER CURRENT PRACTICE QUESTION --- */
+function renderLevelQuestion() {
+  clearTimer();
+  closeFeedback();
+  TTS.stop();
+  if (!session.queue.length) {
+    finishLevel();
+    return;
+  }
+
+  session.locked = false;
+  const q = session.queue[0];
+  const lv = session.level;
+  const pct = (session.completedCount / session.totalUnique) * 100;
+  const shell = document.getElementById("playShell");
+
+  // Re-shuffle choices on return for freshness
+  if (q.opts) q.opts = shuffle(q.opts);
+  if (q.words) q.shuffledWords = shuffleDifferent(q.words);
+  if (q.events) q.shuffledEvents = shuffleDifferent(q.events);
+
+  let extraHud = "";
+  if (lv.id === 2 || lv.id === 3) {
+    extraHud = `<span class="hud-pill streak">🔥 ${session.streak}</span>`;
+  } else if (lv.id === 4) {
+    extraHud = `<span id="timerPill" class="hud-pill timer">⏱ 18s</span>`;
+  } else {
+    extraHud = `<span class="hud-pill">⭐ ${session.points}</span>`;
+  }
+
+  let specialBar = "";
+  if (lv.id === 3) {
+    specialBar = `
+      <div class="powerup-bar">
+        <button class="pwr-btn" id="pwr5050" ${session.p5050 <= 0 ? "disabled" : ""}>🎯 50/50 (${session.p5050})</button>
+        <button class="pwr-btn ${session.saverArmed ? "active-shield" : ""}" id="pwrSaver" ${session.pSaver <= 0 && !session.saverArmed ? "disabled" : ""}>
+          🛡️ ${session.saverArmed ? "Shield ON!" : `Streak Saver (${session.pSaver})`}
+        </button>
+      </div>`;
+  } else if (lv.id === 4) {
+    specialBar = `
+      <div class="boat-race-bar">
+        <span style="font-size:12px;color:#fff;font-weight:800;">START</span>
+        <span id="boatMarker" class="boat-marker" style="left:6%;">🚣</span>
+        <span style="margin-left:auto;font-size:12px;color:#FFE28A;font-weight:800;">🏁</span>
+      </div>`;
+  }
+
+  let bodyHtml = "";
+  if (q.type === "mc" || q.type === "listen_mc" || q.type === "read_mc") {
+    const audioBlock = q.type === "listen_mc" ? `
+      <div class="audio-bar">
+        <button class="audio-btn" id="qListen">🔊 Listen</button>
+        <button class="audio-btn" id="qSlow">🐢 Slow</button>
+        <button class="audio-btn stop-btn" id="qStop">⏹ Stop</button>
+      </div>` : "";
+    const readBlock = q.type === "read_mc" ? `
+      <button class="btn btn-blue btn-sm btn-block" id="openPassageBtn">📖 Read Story: ${escapeHtml(L6_PASSAGES[q.pid].title)} / <span class="kh">អានអត្ថបទ</span></button>` : "";
+    const letters = ["A", "B", "C", "D"];
+    bodyHtml = `
+      ${audioBlock}
+      ${readBlock}
+      <div class="choice-grid" id="choiceGrid">
+        ${q.opts.map((opt, i) => `
+          <button type="button" class="choice-btn" data-val="${escapeHtml(opt)}">
+            <span class="opt-badge">${letters[i]}</span>
+            <span class="kh">${escapeHtml(opt)}</span>
+          </button>
+        `).join("")}
+      </div>`;
+  } else if (q.type === "build") {
+    bodyHtml = `
+      <div class="build-zone" id="buildZone"><span style="color:var(--ink-soft);font-size:15px;">Tap words below in order...</span></div>
+      <div class="chip-bank" id="chipBank">
+        ${q.shuffledWords.map((w, i) => `<button type="button" class="word-chip" data-idx="${i}" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join("")}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:4px;">
+        <button type="button" class="btn btn-outline btn-sm" id="clearBuildBtn">Clear</button>
+        <button type="button" class="btn btn-green btn-sm" id="checkBuildBtn">Check / <span class="kh">ពិនិត្យ</span></button>
+      </div>`;
+  } else if (q.type === "listen_type") {
+    bodyHtml = `
+      <div class="audio-bar">
+        <button class="audio-btn" id="qListen">🔊 Listen</button>
+        <button class="audio-btn" id="qSlow">🐢 Slow</button>
+        <button class="audio-btn stop-btn" id="qStop">⏹ Stop</button>
+      </div>
+      <input id="typeAnsInput" class="type-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Type 1 word here...">
+      <button type="button" class="btn btn-green btn-block" id="checkTypeBtn">Check Answer / <span class="kh">ពិនិត្យចម្លើយ</span></button>`;
+  } else if (q.type === "listen_order") {
+    bodyHtml = `
+      <div class="audio-bar">
+        <button class="audio-btn" id="qListen">🔊 Listen</button>
+        <button class="audio-btn" id="qSlow">🐢 Slow</button>
+        <button class="audio-btn stop-btn" id="qStop">⏹ Stop</button>
+      </div>
+      <div class="choice-grid" id="orderGrid">
+        ${q.shuffledEvents.map((ev, i) => `
+          <button type="button" class="choice-btn" data-ev="${escapeHtml(ev)}">
+            <span class="opt-badge" data-num="">•</span>
+            <span>${escapeHtml(ev)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" id="clearOrderBtn">Reset</button>
+        <button type="button" class="btn btn-green btn-sm" id="checkOrderBtn">Check Order / <span class="kh">ពិនិត្យ</span></button>
+      </div>`;
+  }
+
+  const returnBadge = !q.firstTry ? `<span class="q-badge" style="background:#FFF2D6;color:#9C6500;">🔁 Try Again!</span>` : "";
+  const geckoMood = !q.firstTry ? "encourage" : (lv.id === 4 || q.type === "build" || q.type === "listen_order") ? "think" : "happy";
+  const geckoLine = !q.firstTry
+    ? "You can do it! Try again! • អ្នកអាចធ្វើបាន! សាកល្បងម្តងទៀត!"
+    : `${lv.title} • <span class="kh">${lv.kh}</span>`;
+
+  shell.innerHTML = `
+    <div class="hud-bar">
+      <span class="hud-pill">${lv.id}. ${session.completedCount}/${session.totalUnique}</span>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      ${extraHud}
+    </div>
+    ${specialBar}
+    <div class="gecko-row">
+      <div id="playGecko" class="gecko-avatar">${getGeckoSVG(geckoMood)}</div>
+      <div class="gecko-bubble" id="playBubble">
+        ${geckoLine}
+        <span class="kh-sub kh">${q.khQ || ""}</span>
+      </div>
+    </div>
+    <div class="q-card" id="qCard">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="q-badge">${q.badge || q.skill || lv.diff}</span>
+        ${returnBadge}
+      </div>
+      <div class="q-prompt">${q.q}</div>
+      ${bodyHtml}
+    </div>
+    <div></div>
+  `;
+
+  // Wire interactions
+  if (q.audio) {
+    document.getElementById("qListen").onclick = () => TTS.speak(q.audio, 0.9);
+    document.getElementById("qSlow").onclick = () => TTS.speak(q.audio, 0.65);
+    document.getElementById("qStop").onclick = () => TTS.stop();
+  }
+  if (q.type === "read_mc") {
+    const p = L6_PASSAGES[q.pid];
+    document.getElementById("openPassageBtn").onclick = () => openPassageModal(p.title, p.text);
+  }
+  if (lv.id === 3) {
+    document.getElementById("pwr5050").onclick = () => {
+      if (session.p5050 <= 0 || session.locked) return;
+      const wrongBtns = [...document.querySelectorAll("#choiceGrid .choice-btn")]
+        .filter(b => b.dataset.val !== q.ans && !b.classList.contains("eliminated"));
+      if (wrongBtns.length < 2) return;
+      sfxClick();
+      session.p5050--;
+      shuffle(wrongBtns).slice(0, 2).forEach(b => b.classList.add("eliminated"));
+      document.getElementById("pwr5050").textContent = `🎯 50/50 (${session.p5050})`;
+      if (session.p5050 <= 0) document.getElementById("pwr5050").disabled = true;
+    };
+    document.getElementById("pwrSaver").onclick = () => {
+      if (session.pSaver <= 0 || session.saverArmed || session.locked) return;
+      sfxClick();
+      session.pSaver--;
+      session.saverArmed = true;
+      const b = document.getElementById("pwrSaver");
+      b.classList.add("active-shield");
+      b.textContent = "🛡️ Shield ON!";
+    };
+  }
+
+  // Choice click
+  if (document.getElementById("choiceGrid")) {
+    document.getElementById("choiceGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".choice-btn");
+      if (!btn || session.locked) return;
+      const isRight = btn.dataset.val === q.ans;
+      btn.classList.add(isRight ? "correct" : "wrong");
+      if (!isRight) {
+        document.querySelectorAll("#choiceGrid .choice-btn").forEach(b => {
+          if (b.dataset.val === q.ans) b.classList.add("correct");
+        });
+      }
+      handleLevelAnswer(isRight, q);
+    });
+  }
+
+  // Sentence builder
+  if (q.type === "build") {
+    const chosenChips = [];
+    const zone = document.getElementById("buildZone");
+    const bank = document.getElementById("chipBank");
+    const renderZone = () => {
+      if (!chosenChips.length) {
+        zone.innerHTML = `<span style="color:var(--ink-soft);font-size:15px;">Tap words below in order...</span>`;
+        return;
+      }
+      zone.innerHTML = chosenChips.map((c, idx) =>
+        `<button type="button" class="word-chip placed" data-z="${idx}">${escapeHtml(c.word)}</button>`
+      ).join("");
+    };
+    bank.addEventListener("click", (e) => {
+      const b = e.target.closest(".word-chip");
+      if (!b || b.classList.contains("used") || session.locked) return;
+      sfxClick();
+      b.classList.add("used");
+      chosenChips.push({ idx: b.dataset.idx, word: b.dataset.word });
+      renderZone();
+    });
+    zone.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-z]");
+      if (!b || session.locked) return;
+      sfxClick();
+      const rem = chosenChips.splice(Number(b.dataset.z), 1)[0];
+      const orig = bank.querySelector(`[data-idx="${rem.idx}"]`);
+      if (orig) orig.classList.remove("used");
+      renderZone();
+    });
+    document.getElementById("clearBuildBtn").onclick = () => {
+      if (session.locked) return;
+      sfxClick();
+      chosenChips.length = 0;
+      bank.querySelectorAll(".word-chip").forEach(c => c.classList.remove("used"));
+      renderZone();
+    };
+    document.getElementById("checkBuildBtn").onclick = () => {
+      if (session.locked) return;
+      if (chosenChips.length < q.words.length) {
+        sfxWrong();
+        zone.classList.remove("shake"); void zone.offsetWidth; zone.classList.add("shake");
+        return;
+      }
+      const userSent = chosenChips.map(c => c.word).join(" ").trim();
+      handleLevelAnswer(userSent.toLowerCase() === q.ans.toLowerCase(), q);
+    };
+  }
+
+  // Listen & Type
+  if (q.type === "listen_type") {
+    const inp = document.getElementById("typeAnsInput");
+    const submit = () => {
+      if (session.locked) return;
+      const val = inp.value.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/[.!?]+$/g, "");
+      if (!val) {
+        sfxWrong();
+        inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+        inp.focus();
+        return;
+      }
+      handleLevelAnswer(val === q.ans.toLowerCase(), q);
+    };
+    document.getElementById("checkTypeBtn").onclick = submit;
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+  }
+
+  // Listen & Order
+  if (q.type === "listen_order") {
+    const picked = [];
+    const grid = document.getElementById("orderGrid");
+    const updateBadges = () => {
+      grid.querySelectorAll(".choice-btn").forEach(b => {
+        const pos = picked.indexOf(b.dataset.ev);
+        const badge = b.querySelector(".opt-badge");
+        badge.textContent = pos >= 0 ? String(pos + 1) : "•";
+        b.style.borderColor = pos >= 0 ? "var(--orange)" : "";
+      });
+    };
+    grid.addEventListener("click", (e) => {
+      const b = e.target.closest(".choice-btn");
+      if (!b || session.locked) return;
+      sfxClick();
+      const ev = b.dataset.ev;
+      const pos = picked.indexOf(ev);
+      if (pos >= 0) picked.splice(pos, 1);
+      else picked.push(ev);
+      updateBadges();
+    });
+    document.getElementById("clearOrderBtn").onclick = () => {
+      if (session.locked) return;
+      picked.length = 0; updateBadges();
+    };
+    document.getElementById("checkOrderBtn").onclick = () => {
+      if (session.locked) return;
+      if (picked.length < q.events.length) {
+        sfxWrong();
+        grid.classList.remove("shake"); void grid.offsetWidth; grid.classList.add("shake");
+        return;
+      }
+      const isRight = q.events.every((ev, i) => picked[i] === ev);
+      handleLevelAnswer(isRight, q);
+    };
+  }
+
+  // Level 4 Timer & Boat Race
+  if (lv.id === 4) {
+    session.timeLeft = 18;
+    const pill = document.getElementById("timerPill");
+    const boat = document.getElementById("boatMarker");
+    timerInterval = setInterval(() => {
+      session.timeLeft--;
+      if (pill) {
+        pill.textContent = `⏱ ${session.timeLeft}s`;
+        pill.classList.toggle("low", session.timeLeft <= 5);
+      }
+      if (boat) {
+        const movePct = 6 + ((18 - session.timeLeft) / 18) * 80;
+        boat.style.left = `${Math.min(86, movePct)}%`;
+      }
+      if (session.timeLeft <= 0) {
+        clearTimer();
+        if (!session.locked) handleLevelAnswer(false, q, true);
+      }
+    }, 1000);
+  }
+}
+
+function openPassageModal(title, text) {
+  openModal(`
+    <h2 style="font-size:20px;color:var(--blue-dark);">📖 ${escapeHtml(title)}</h2>
+    <div style="font-size:18px;line-height:1.55;background:var(--bg);padding:12px;border-radius:14px;">${escapeHtml(text)}</div>
+    <div class="audio-bar">
+      <button type="button" class="audio-btn" id="passageListenBtn">🔊 Listen</button>
+      <button type="button" class="audio-btn" id="passageSlowBtn">🐢 Slow</button>
+      <button type="button" class="audio-btn stop-btn" id="passageStopBtn">⏹ Stop</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-block" id="passageCloseBtn">Back to Question / <span class="kh">ត្រឡប់ទៅសំណួរ</span></button>
+  `);
+  document.getElementById("passageListenBtn").onclick = () => TTS.speak(text, 0.9);
+  document.getElementById("passageSlowBtn").onclick = () => TTS.speak(text, 0.65);
+  document.getElementById("passageStopBtn").onclick = () => TTS.stop();
+  document.getElementById("passageCloseBtn").onclick = () => { TTS.stop(); closeModal(); };
+}
+
+function handleLevelAnswer(isRight, q, timedOut = false) {
+  clearTimer();
+  session.locked = true;
+  const current = session.queue.shift();
+  const gecko = document.getElementById("playGecko");
+
+  if (isRight) {
+    sfxCorrect();
+    session.completedCount++;
+    if (current.firstTry) session.firstTryCorrect++;
+    session.streak++;
+    session.bestStreak = Math.max(session.bestStreak, session.streak);
+    let gained = 10;
+    let bonusTxt = "";
+    if (session.level.id === 4 && session.timeLeft >= 10) {
+      gained += 5;
+      bonusTxt = " ⚡ +5 Speed Bonus!";
+    } else if (session.streak >= 3) {
+      gained += 2;
+      bonusTxt = ` 🔥 Streak x${session.streak}!`;
+    }
+    session.points += gained;
+    if (gecko) { gecko.innerHTML = getGeckoSVG("cheer"); gecko.classList.add("bounce"); }
+    openFeedback(true, `Awesome! +${gained} pts${bonusTxt}`, q.exp, q.khExp, () => renderLevelQuestion());
+  } else {
+    sfxWrong();
+    const card = document.getElementById("qCard");
+    if (card) card.classList.add("shake");
+    if (gecko) gecko.innerHTML = getGeckoSVG("encourage");
+
+    let shieldNote = "";
+    if (session.saverArmed) {
+      session.saverArmed = false;
+      shieldNote = " 🛡️ Streak Saved!";
+    } else {
+      session.streak = 0;
+    }
+
+    // Re-queue later in the round until correct!
+    current.firstTry = false;
+    const insertAt = Math.min(session.queue.length, 2);
+    session.queue.splice(insertAt, 0, current);
+
+    const head = timedOut ? "Time's up! Try again soon." : `Not quite — we'll try again!${shieldNote}`;
+    openFeedback(false, head, `${q.exp} (Answer: ${q.ans || (q.events ? q.events.join(" → ") : "")})`, q.khExp, () => renderLevelQuestion());
+  }
+}
+
+function openFeedback(ok, title, exp, khExp, onNext) {
+  const sheet = document.getElementById("feedbackSheet");
+  sheet.classList.toggle("is-wrong", !ok);
+  document.getElementById("fbTitle").textContent = (ok ? "✅ " : "💡 ") + title;
+  document.getElementById("fbTitle").style.color = ok ? "var(--green-dark)" : "var(--red-dark)";
+  document.getElementById("fbExp").textContent = exp || "";
+  document.getElementById("fbKh").textContent = khExp || "";
+  const btn = document.getElementById("fbNextBtn");
+  btn.className = `btn btn-block ${ok ? "btn-green" : "btn-primary"}`;
+  btn.onclick = () => { sfxClick(); closeFeedback(); onNext(); };
+  sheet.classList.add("open");
+}
+
+function closeFeedback() {
+  document.getElementById("feedbackSheet").classList.remove("open");
+}
+
+function finishLevel() {
+  sfxWin();
+  launchCelebration();
+  const lv = session.level;
+  const score = session.firstTryCorrect;
+  const maxScore = session.totalUnique;
+  const acc = Math.round((score / maxScore) * 100);
+  const oranges = acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
+  const minutes = Math.max(1, Math.round((Date.now() - session.startTime) / 60000));
+  const certCode = genCertCode();
+  const date = todayStr();
+
+  const prev = progress.levels[lv.id];
+  progress.levels[lv.id] = {
+    done: true,
+    oranges: Math.max(oranges, prev?.oranges || 0),
+    bestScore: Math.max(score, prev?.bestScore || 0),
+    bestAcc: Math.max(acc, prev?.bestAcc || 0),
+    points: Math.max(session.points, prev?.points || 0),
+    certCode,
+    date
+  };
+  saveProgress();
+
+  // Send results to Google Sheets (Section 7 exact fields)
+  sendResult({
+    code: currentUser.code,
+    className: currentUser.className,
+    topic: TOPIC_NAME,
+    activity: lv.activity,
+    score,
+    maxScore,
+    vocab: "",
+    grammar: "",
+    reading: "",
+    listening: "",
+    writing: "",
+    points: session.points,
+    minutes,
+    certCode
+  });
+
+  renderCertificateScreen({
+    heading: `Level ${lv.id} Complete!`,
+    subKh: `អបអរសាទរ! អ្នកបានបញ្ចប់ ${lv.kh}`,
+    oranges,
+    levelLabel: `Level ${lv.id}: ${lv.title}`,
+    points: session.points,
+    acc,
+    scoreText: `${score}/${maxScore} first-try`,
+    date,
+    certCode,
+    isGrand: false
+  });
+}
+
+function showSavedLevelCert(lvId) {
+  const lv = LEVELS.find(l => l.id === lvId);
+  const st = progress.levels[lvId];
+  if (!st || !st.done) return;
+  renderCertificateScreen({
+    heading: `Level ${lv.id} Certificate`,
+    subKh: lv.kh,
+    oranges: st.oranges,
+    levelLabel: `Level ${lv.id}: ${lv.title}`,
+    points: st.points,
+    acc: st.bestAcc,
+    scoreText: `${st.bestScore}/8 first-try`,
+    date: st.date || todayStr(),
+    certCode: st.certCode || genCertCode(),
+    isGrand: false
+  });
+}
+
+/* ==========================================================================
+   TESTS ENGINE (PRE-TEST FORM A & POST-TEST FORM B — SECTION 4)
+   ========================================================================== */
+function startTestIntro(testData) {
+  sfxClick();
+  const isPre = testData.form === "A";
+  showScreen("playScreen");
+  const shell = document.getElementById("playShell");
+  shell.innerHTML = `
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;margin:auto 0;">
+      <div style="text-align:center;">
+        <div style="width:76px;height:76px;margin:0 auto 6px;">${getGeckoSVG("happy")}</div>
+        <span class="q-badge">Form ${testData.form} • 25 Questions • 50 Points</span>
+        <h2 style="font-size:24px;margin-top:6px;">${isPre ? "Pre-test (តេស្តមុនរៀន)" : "Post-test (តេស្តបញ្ចប់)"}</h2>
+      </div>
+
+      ${isPre ? `
+        <div style="background:#FFF6E5;border:2px solid var(--orange);border-radius:14px;padding:12px;font-weight:700;font-size:16px;">
+          💛 This is <strong>not a mark</strong> — it shows how much you will grow!<br>
+          <span class="kh" style="color:var(--ink-soft);">នេះមិនមែនជាពិន្ទុប្រឡងទេ វាគ្រាន់តែបង្ហាញថាអ្នកនឹងរីកចម្រើនប៉ុណ្ណា!</span>
+        </div>
+      ` : `
+        <div style="background:#EAF7EF;border:2px solid var(--green);border-radius:14px;padding:12px;font-weight:700;font-size:16px;">
+          🌟 Show what you learned across Pursat! Your Pre-test score was <strong>${progress.preTest?.score || 0}/50</strong>.<br>
+          <span class="kh" style="color:var(--ink-soft);">បង្ហាញការរីកចម្រើនរបស់អ្នកពីតេស្តមុនរៀន!</span>
+        </div>
+      `}
+
+      <ul style="margin:0;padding-left:20px;font-size:15px;display:flex;flex-direction:column;gap:5px;">
+        <li>5 sections in order: Vocabulary, Grammar, Reading, Listening, Writing.</li>
+        <li>One attempt per question. No hints or retries.</li>
+        <li>Listening audio can be played <strong>twice</strong> per question.</li>
+        <li class="kh">ស្តាប់បានច្រើនបំផុត ២ ដងក្នុង ១ សំណួរ។ លទ្ធផលបង្ហាញក្រោយបញ្ចប់តេស្តទាំងមូល។</li>
+      </ul>
+
+      <button class="btn btn-primary btn-block" id="beginTestBtn">
+        Begin ${isPre ? "Pre-test" : "Post-test"} / <span class="kh">ចាប់ផ្តើមធ្វើតេស្ត</span>
+      </button>
+    </div>
+  `;
+
+  document.getElementById("beginTestBtn").onclick = () => {
+    sfxClick();
+    // Build ordered sections with shuffled questions inside each section & shuffled answer choices
+    const items = [];
+    TEST_SECTIONS.forEach((sec, sIdx) => {
+      const qs = shuffle(testData.sections[sec.key]).map(q => ({
+        ...q,
+        secKey: sec.key,
+        secIdx: sIdx,
+        opts: q.opts ? shuffle(q.opts) : null,
+        shuffledWords: q.words ? shuffleDifferent(q.words) : null,
+        playsLeft: 2
+      }));
+      items.push(...qs);
+    });
+
+    session = {
+      mode: "test",
+      testData,
+      startTime: Date.now(),
+      items,
+      index: 0,
+      lastShownSection: -1,
+      locked: false,
+      answers: [] // { q, userAns, correct }
+    };
+    renderTestStep();
+  };
+}
+
+function renderTestStep() {
+  TTS.stop();
+  if (session.index >= session.items.length) {
+    finishTest();
+    return;
+  }
+  const q = session.items[session.index];
+  // Show section instruction + worked example before each section starts
+  if (session.lastShownSection !== q.secIdx) {
+    session.lastShownSection = q.secIdx;
+    const sec = TEST_SECTIONS[q.secIdx];
+    const shell = document.getElementById("playShell");
+    shell.innerHTML = `
+      <div class="hud-bar">
+        <span class="hud-pill">Form ${session.testData.form}</span>
+        <div class="prog-track"><div class="prog-fill" style="width:${(session.index / 25) * 100}%"></div></div>
+        <span class="hud-pill">${session.index}/25</span>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;margin:auto 0;">
+        <span class="q-badge">${sec.name}</span>
+        <h2 style="font-size:23px;">${sec.name}</h2>
+        <div class="kh" style="font-size:19px;font-weight:700;color:var(--blue-dark);">${sec.kh}</div>
+        <div style="font-size:18px;">${sec.instEn}<br><span class="kh" style="color:var(--ink-soft);">${sec.instKh}</span></div>
+        <div style="background:#EFF7F2;border:2px solid var(--green);border-radius:14px;padding:10px;font-size:18px;font-weight:700;">
+          ${sec.exQ}
+        </div>
+        ${sec.key === "reading" ? `
+          <div style="background:var(--bg);border:2px solid var(--card-border);border-radius:14px;padding:12px;font-size:18px;line-height:1.5;">
+            <strong>Reading Text:</strong><br>${escapeHtml(session.testData.readingText)}
+          </div>
+        ` : ""}
+        <button class="btn btn-primary btn-block" id="startSecBtn">Start Section / <span class="kh">ចាប់ផ្តើមផ្នែកនេះ</span></button>
+      </div>
+      <div></div>
+    `;
+    document.getElementById("startSecBtn").onclick = () => { sfxClick(); renderTestQuestion(); };
+    return;
+  }
+  renderTestQuestion();
+}
+
+function renderTestQuestion() {
+  TTS.stop();
+  session.locked = false;
+  const q = session.items[session.index];
+  const sec = TEST_SECTIONS[q.secIdx];
+  const shell = document.getElementById("playShell");
+
+  let bodyHtml = "";
+  if (q.type === "mc" || q.type === "read_mc" || q.type === "listen_mc") {
+    const letters = ["A", "B", "C", "D"];
+    const readBtn = q.type === "read_mc"
+      ? `<button type="button" class="btn btn-blue btn-sm btn-block" id="testReadBtn">📖 Read Text / <span class="kh">មើលអត្ថបទ</span></button>` : "";
+    const audioBlock = q.type === "listen_mc" ? `
+      <div class="audio-bar">
+        <button type="button" class="audio-btn" id="tListen">🔊 Listen</button>
+        <button type="button" class="audio-btn" id="tSlow">🐢 Slow</button>
+        <button type="button" class="audio-btn stop-btn" id="tStop">⏹ Stop</button>
+      </div>
+      <div class="audio-limit-note" id="playsNote">Plays left: ${q.playsLeft}/2 • <span class="kh">នៅសល់ ${q.playsLeft} ដង</span></div>` : "";
+    bodyHtml = `
+      ${readBtn}
+      ${audioBlock}
+      <div class="choice-grid" id="testChoiceGrid">
+        ${q.opts.map((opt, i) => `
+          <button type="button" class="choice-btn" data-val="${escapeHtml(opt)}">
+            <span class="opt-badge">${letters[i]}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>`).join("")}
+      </div>`;
+  } else if (q.type === "build") {
+    bodyHtml = `
+      <div class="build-zone" id="tBuildZone"><span style="color:var(--ink-soft);font-size:15px;">Tap words in order...</span></div>
+      <div class="chip-bank" id="tChipBank">
+        ${q.shuffledWords.map((w, i) => `<button type="button" class="word-chip" data-idx="${i}" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join("")}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" id="tClearBtn">Clear</button>
+        <button type="button" class="btn btn-primary btn-sm" id="tSubmitBuild">Next →</button>
+      </div>`;
+  } else if (q.type === "type") {
+    bodyHtml = `
+      <input id="tTypeInput" class="type-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Type your answer...">
+      <button type="button" class="btn btn-primary btn-block" id="tSubmitType">Next / <span class="kh">បន្ត</span> →</button>`;
+  }
+
+  shell.innerHTML = `
+    <div class="hud-bar">
+      <span class="hud-pill">Q ${session.index + 1}/25</span>
+      <div class="prog-track"><div class="prog-fill" style="width:${((session.index + 1) / 25) * 100}%"></div></div>
+      <span class="hud-pill">${sec.key.toUpperCase()}</span>
+    </div>
+    <div class="q-card">
+      <span class="q-badge">${sec.name} • 2 pts</span>
+      <div class="q-prompt">${escapeHtml(q.q)}</div>
+      ${bodyHtml}
+    </div>
+    <div style="text-align:center;font-size:13px;color:var(--ink-soft);font-weight:700;">
+      One attempt • Results shown after all 25 questions
+    </div>
+  `;
+
+  if (q.type === "read_mc") {
+    document.getElementById("testReadBtn").onclick = () => openModal(`
+      <h2 style="font-size:20px;color:var(--blue-dark);">📖 Reading Text</h2>
+      <div style="font-size:18px;line-height:1.55;background:var(--bg);padding:12px;border-radius:14px;">${escapeHtml(session.testData.readingText)}</div>
+      <button class="btn btn-primary btn-block" onclick="closeModal()">Back to Question</button>
+    `);
+  }
+
+  if (q.type === "listen_mc") {
+    const playWithLimit = (rate) => {
+      if (q.playsLeft <= 0) return;
+      if (TTS.speak(q.audio, rate)) {
+        q.playsLeft--;
+        const note = document.getElementById("playsNote");
+        if (note) note.innerHTML = `Plays left: ${q.playsLeft}/2 • <span class="kh">នៅសល់ ${q.playsLeft} ដង</span>`;
+        if (q.playsLeft <= 0) {
+          document.getElementById("tListen").disabled = true;
+          document.getElementById("tSlow").disabled = true;
+        }
+      }
+    };
+    document.getElementById("tListen").onclick = () => playWithLimit(0.9);
+    document.getElementById("tSlow").onclick = () => playWithLimit(0.65);
+    document.getElementById("tStop").onclick = () => TTS.stop();
+  }
+
+  if (document.getElementById("testChoiceGrid")) {
+    document.getElementById("testChoiceGrid").addEventListener("click", (e) => {
+      const b = e.target.closest(".choice-btn");
+      if (!b || session.locked) return;
+      session.locked = true;
+      sfxClick();
+      b.style.borderColor = "var(--blue)";
+      b.style.background = "#EBF5FC";
+      setTimeout(() => recordTestAnswer(q, b.dataset.val, b.dataset.val === q.ans), 160);
+    });
+  }
+
+  if (q.type === "build") {
+    const chosen = [];
+    const zone = document.getElementById("tBuildZone");
+    const bank = document.getElementById("tChipBank");
+    const submitBtn = document.getElementById("tSubmitBuild");
+    const draw = () => {
+      zone.innerHTML = chosen.length
+        ? chosen.map((c, i) => `<button type="button" class="word-chip placed" data-z="${i}">${escapeHtml(c.word)}</button>`).join("")
+        : `<span style="color:var(--ink-soft);font-size:15px;">Tap words in order...</span>`;
+      submitBtn.disabled = chosen.length < q.words.length;
+    };
+    draw();
+    bank.addEventListener("click", (e) => {
+      const b = e.target.closest(".word-chip");
+      if (!b || b.classList.contains("used") || session.locked) return;
+      sfxClick();
+      b.classList.add("used");
+      chosen.push({ idx: b.dataset.idx, word: b.dataset.word });
+      draw();
+    });
+    zone.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-z]");
+      if (!b || session.locked) return;
+      sfxClick();
+      const rem = chosen.splice(Number(b.dataset.z), 1)[0];
+      const orig = bank.querySelector(`[data-idx="${rem.idx}"]`);
+      if (orig) orig.classList.remove("used");
+      draw();
+    });
+    document.getElementById("tClearBtn").onclick = () => {
+      if (session.locked) return;
+      chosen.length = 0;
+      bank.querySelectorAll(".word-chip").forEach(c => c.classList.remove("used"));
+      draw();
+    };
+    submitBtn.onclick = () => {
+      if (session.locked || chosen.length < q.words.length) return;
+      session.locked = true;
+      sfxClick();
+      const userAns = chosen.map(c => c.word).join(" ").trim();
+      recordTestAnswer(q, userAns, userAns.toLowerCase() === q.ans.toLowerCase());
+    };
+  }
+
+  if (q.type === "type") {
+    const inp = document.getElementById("tTypeInput");
+    const submit = () => {
+      if (session.locked) return;
+      const val = inp.value.trim();
+      if (!val) {
+        sfxWrong();
+        inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+        inp.focus();
+        return;
+      }
+      session.locked = true;
+      sfxClick();
+      const clean = val.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/[.!?]+$/g, "");
+      const valid = Array.isArray(q.ans) ? q.ans.map(a => a.toLowerCase()) : [q.ans.toLowerCase()];
+      recordTestAnswer(q, val, valid.includes(clean));
+    };
+    document.getElementById("tSubmitType").onclick = submit;
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+  }
+}
+
+function recordTestAnswer(q, userAns, correct) {
+  session.answers.push({ q, userAns, correct });
+  session.index++;
+  renderTestStep();
+}
+
+function finishTest() {
+  sfxWin();
+  const isPre = session.testData.form === "A";
+  const skills = { vocab: 0, grammar: 0, reading: 0, listening: 0, writing: 0 };
+  let total = 0;
+  session.answers.forEach(a => {
+    if (a.correct) {
+      total += 2;
+      skills[a.q.secKey] += 2;
+    }
+  });
+  const minutes = Math.max(1, Math.round((Date.now() - session.startTime) / 60000));
+  const recordObj = {
+    score: total,
+    maxScore: 50,
+    skills,
+    date: todayStr(),
+    review: session.answers.map(a => ({
+      sec: a.q.secKey,
+      q: a.q.q,
+      userAns: a.userAns,
+      correctAns: Array.isArray(a.q.ans) ? a.q.ans[0] : a.q.ans,
+      ok: a.correct
+    }))
+  };
+
+  if (isPre) progress.preTest = recordObj;
+  else progress.postTest = recordObj;
+  saveProgress();
+
+  // Send results to Google Sheets (Section 7 exact fields)
+  sendResult({
+    code: currentUser.code,
+    className: currentUser.className,
+    topic: TOPIC_NAME,
+    activity: session.testData.activity,
+    score: total,
+    maxScore: 50,
+    vocab: skills.vocab,
+    grammar: skills.grammar,
+    reading: skills.reading,
+    listening: skills.listening,
+    writing: skills.writing,
+    points: total,
+    minutes,
+    certCode: ""
+  });
+
+  if (!isPre) {
+    ensureGrandMasteryEarned();
+    launchCelebration();
+  }
+  renderTestSummary(isPre ? "pre" : "post");
+}
+
+function showTestReviewFromMap(which) {
+  renderTestSummary(which);
+}
+
+function renderTestSummary(which) {
+  const isPre = which === "pre";
+  const data = isPre ? progress.preTest : progress.postTest;
+  const pre = progress.preTest;
+  let growthHtml = "";
+  if (!isPre && pre) {
+    const diff = data.score - pre.score;
+    const sign = diff >= 0 ? "+" : "";
+    growthHtml = `
+      <div class="card" style="background:linear-gradient(135deg,#FFF9EB,#EAF7EF);border-color:var(--green);">
+        <h3 style="color:var(--green-dark);font-size:20px;">📈 Your Growth (Pre → Post)</h3>
+        <div style="font-size:28px;font-weight:800;color:var(--orange-dark);margin:6px 0;">
+          ${pre.score}/50 → ${data.score}/50 (${sign}${diff} pts)
+        </div>
+        <div class="kh" style="font-size:14px;color:var(--ink-soft);">
+          ${diff > 0 ? "អស្ចារ្យណាស់! អ្នកមានការរីកចម្រើនយ៉ាងច្បាស់!" : "ល្អណាស់ដែលបានបញ្ចប់ដំណើរសិក្សានេះ!"}
+        </div>
+      </div>`;
+  }
+
+  const skillLabels = [
+    ["vocab", "Vocabulary / វាក្យសព្ទ"],
+    ["grammar", "Grammar / វេយ្យាករណ៍"],
+    ["reading", "Reading / ការអាន"],
+    ["listening", "Listening / ការស្តាប់"],
+    ["writing", "Writing / ការសរសេរ"]
+  ];
+
+  const box = document.getElementById("summaryContent");
+  box.innerHTML = `
+    <div class="card" style="text-align:center;">
+      <div style="width:74px;height:74px;margin:0 auto 6px;">${getGeckoSVG("cheer")}</div>
+      <h2 style="font-size:24px;">${isPre ? "Pre-test Complete!" : "Post-test Complete!"}</h2>
+      <div style="font-family:var(--font-title);font-size:38px;font-weight:800;color:var(--blue-dark);margin:4px 0;">
+        ${data.score} / 50 pts
+      </div>
+      <div class="kh" style="font-size:15px;color:var(--ink-soft);">
+        ${isPre ? "ឥឡូវអ្នកអាចចាប់ផ្តើម Level 1 នៅចម្ការក្រូចពោធិ៍សាត់!" : "អ្នកបានដោះសោវិញ្ញាបនបត្រ Grand Mastery ហើយ!"}
+      </div>
+    </div>
+
+    ${growthHtml}
+
+    <div class="card">
+      <h3 style="margin-bottom:8px;">Score by Skill (ពិន្ទុតាមជំនាញ)</h3>
+      <div class="skill-grid">
+        ${skillLabels.map(([k, lbl]) => {
+          const preVal = (!isPre && pre) ? ` <small style="color:var(--ink-soft);">(Pre: ${pre.skills[k]})</small>` : "";
+          return `<div class="skill-card">
+            <div style="font-size:13px;font-weight:700;color:var(--ink-soft);" class="kh">${lbl}</div>
+            <div style="font-size:22px;font-weight:800;color:var(--blue-dark);">${data.skills[k]}/10${preVal}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr;gap:10px;">
+      ${!isPre ? `<button class="btn btn-gold btn-block" id="goGrandBtn">🏆 Open Grand Mastery Certificate</button>` : ""}
+      <button class="btn btn-primary btn-block" id="backFromTestBtn">Back to Pursat Map / <span class="kh">ត្រឡប់ទៅផែនទី</span></button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px;">Answer Review (ពិនិត្យចម្លើយទាំង ២៥)</h3>
+      ${(data.review || []).map((r, i) => `
+        <div class="review-item ${r.ok ? "ok" : "no"}">
+          <div><strong>${i + 1}.</strong> ${escapeHtml(r.q)}</div>
+          <div style="margin-top:4px;">Your answer: <strong>${escapeHtml(r.userAns)}</strong> ${r.ok ? "✅" : "❌"}</div>
+          ${!r.ok ? `<div style="color:var(--green-dark);">Correct: <strong>${escapeHtml(r.correctAns)}</strong></div>` : ""}
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  document.getElementById("backFromTestBtn").onclick = () => { sfxClick(); renderMap(); showScreen("mapScreen"); };
+  if (document.getElementById("goGrandBtn")) {
+    document.getElementById("goGrandBtn").onclick = () => { sfxClick(); openGrandMastery(); };
+  }
+  showScreen("summaryScreen");
+}
+
+/* ==========================================================================
+   GRAND MASTERY & CERTIFICATES (PNG, HTML5 CANVAS — SECTION 6)
+   ========================================================================== */
+function ensureGrandMasteryEarned() {
+  if (!isGrandUnlocked() || progress.grandMastery) return;
+  let totalScore = 0, totalMax = 0, totalPoints = 0;
+  for (let i = 1; i <= 6; i++) {
+    const st = progress.levels[i];
+    totalScore += (st?.bestScore || 0);
+    totalMax += 8;
+    totalPoints += (st?.points || 0);
+  }
+  const avgAcc = Math.round((totalScore / totalMax) * 100);
+  const certCode = genCertCode();
+  progress.grandMastery = {
+    certCode, totalScore, totalMax, totalPoints, avgAcc, date: todayStr()
+  };
+  saveProgress();
+  sendResult({
+    code: currentUser.code,
+    className: currentUser.className,
+    topic: TOPIC_NAME,
+    activity: "8-Grand-Mastery",
+    score: totalScore,
+    maxScore: totalMax,
+    vocab: "",
+    grammar: "",
+    reading: "",
+    listening: "",
+    writing: "",
+    points: totalPoints,
+    minutes: 1,
+    certCode
+  });
+}
+
+function openGrandMastery() {
+  const wasNew = !progress.grandMastery;
+  ensureGrandMasteryEarned();
+  if (wasNew) {
+    launchCelebration();
+    sfxWin();
+  }
+
+  const gm = progress.grandMastery;
+  renderCertificateScreen({
+    heading: "Grand Mastery Earned!",
+    subKh: "អបអរសាទរ! វិញ្ញាបនបត្រឆ្នើម Unit 7B",
+    oranges: 3,
+    levelLabel: "Grand Mastery (All 6 Levels + Post-test)",
+    points: gm.totalPoints,
+    acc: gm.avgAcc,
+    scoreText: `${gm.totalScore}/${gm.totalMax} total • Post-test ${progress.postTest?.score || 0}/50`,
+    date: gm.date,
+    certCode: gm.certCode,
+    isGrand: true
+  });
+}
+
+function renderCertificateScreen(info) {
+  const box = document.getElementById("summaryContent");
+  const orangesRow = [1, 2, 3].map(n => getOrangeSVG(info.oranges >= n, 38)).join("");
+
+  box.innerHTML = `
+    <div class="card" style="text-align:center;">
+      <div style="display:flex;justify-content:center;gap:8px;margin-bottom:6px;">${orangesRow}</div>
+      <h2 style="font-size:25px;color:${info.isGrand ? "var(--gold-dark)" : "var(--green-dark)"};">${info.heading}</h2>
+      <div class="kh" style="font-size:16px;color:var(--ink-soft);margin-bottom:8px;">${info.subKh}</div>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-weight:800;font-size:16px;">
+        <span class="hud-pill">⭐ ${info.points} pts</span>
+        <span class="hud-pill">🎯 ${info.acc}%</span>
+        <span class="hud-pill">${info.scoreText}</span>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-weight:800;font-size:16px;">Certificate Preview / <span class="kh">វិញ្ញាបនបត្រ</span></div>
+      <div class="cert-preview-wrap">
+        <canvas id="certCanvas" width="1200" height="850"></canvas>
+      </div>
+      <button class="btn btn-green btn-block" id="downloadCertBtn">
+        ⬇️ Download PNG / <span class="kh">ទាញយកវិញ្ញាបនបត្រ</span>
+      </button>
+      <button class="btn btn-primary btn-block" id="certBackMapBtn">
+        Back to Pursat Map / <span class="kh">ត្រឡប់ទៅផែនទី</span>
+      </button>
+    </div>
+  `;
+
+  showScreen("summaryScreen");
+  drawCertificateCanvas(document.getElementById("certCanvas"), info);
+
+  document.getElementById("downloadCertBtn").onclick = () => {
+    sfxClick();
+    try {
+      const canvas = document.getElementById("certCanvas");
+      const link = document.createElement("a");
+      link.download = `Pursat_Unit7B_${info.isGrand ? "Grand_Mastery" : info.levelLabel.replace(/[^a-z0-9]/gi, "_")}.png`;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (e) {
+      showInfoModal("Download Notice", "Please press and hold the certificate image to save it on your phone.<br><span class='kh'>សូមចុចសង្កត់លើរូបវិញ្ញាបនបត្រដើម្បីរក្សាទុកក្នុងទូរស័ព្ទ។</span>");
+    }
+  };
+  document.getElementById("certBackMapBtn").onclick = () => {
+    sfxClick();
+    renderMap();
+    showScreen("mapScreen");
+  };
+}
+
+async function drawCertificateCanvas(canvas, info) {
+  // Wait for Google Fonts (especially Great Vibes signature & Kantumruy Pro Khmer!)
+  try {
+    await Promise.all([
+      document.fonts.load('64px "Great Vibes"'),
+      document.fonts.load('800 44px "Baloo 2"'),
+      document.fonts.load('700 44px "Kantumruy Pro"'),
+      document.fonts.load('700 28px "Nunito"'),
+      document.fonts.ready
+    ]);
+  } catch (e) {}
+
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+
+  // Background marble cream
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, info.isGrand ? "#FFFDF2" : "#F8FAFD");
+  grad.addColorStop(1, info.isGrand ? "#FFF4D6" : "#EDF6F0");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Outer & Inner decorative borders
+  ctx.strokeStyle = info.isGrand ? "#D19A08" : "#1B6CA8";
+  ctx.lineWidth = 14;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+
+  ctx.strokeStyle = "#FF8A1F";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(44, 44, W - 88, H - 88);
+
+  // Decorative corner oranges
+  const drawOrangeCorner = (cx, cy) => {
+    ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+    ctx.fillStyle = "#FF8A1F"; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + 9, cy - 18, 10, 5, -0.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#2E8B57"; ctx.fill();
+  };
+  drawOrangeCorner(82, 82); drawOrangeCorner(W - 82, 82);
+  drawOrangeCorner(82, H - 82); drawOrangeCorner(W - 82, H - 82);
+
+  // School Header
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#1B6CA8";
+  ctx.font = '800 28px "Baloo 2", sans-serif';
+  ctx.fillText("PURSAT HIGH SCHOOL • NEW GENERATION SCHOOL PROGRAM", W / 2, 118);
+
+  // Certificate Title
+  ctx.fillStyle = info.isGrand ? "#B88000" : "#2E8B57";
+  ctx.font = '800 54px "Baloo 2", sans-serif';
+  ctx.fillText(info.isGrand ? "GRAND MASTERY CERTIFICATE" : "CERTIFICATE OF ACHIEVEMENT", W / 2, 186);
+
+  // Subtitle
+  ctx.fillStyle = "#4A5873";
+  ctx.font = '700 22px "Nunito", sans-serif';
+  ctx.fillText("THIS PROUDLY CERTIFIES THAT", W / 2, 238);
+
+  // Student Name — Khmer font supported & auto-shrunk to ALWAYS fit on ONE line!
+  const sName = String(currentUser.name || "Student");
+  let nameSize = 54;
+  while (nameSize > 20) {
+    ctx.font = `700 ${nameSize}px "Kantumruy Pro", "Khmer OS", "Nunito", sans-serif`;
+    if (ctx.measureText(sName).width <= W - 220) break;
+    nameSize -= 2;
+  }
+  ctx.fillStyle = "#17233C";
+  ctx.fillText(sName, W / 2, 316);
+
+  // Underline under name
+  ctx.strokeStyle = "#FFC531";
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(240, 338); ctx.lineTo(W - 240, 338); ctx.stroke();
+
+  // Classroom & Topic
+  ctx.fillStyle = "#1B6CA8";
+  ctx.font = '800 26px "Nunito", sans-serif';
+  ctx.fillText(`Class: ${currentUser.className}   •   ${TOPIC_NAME}`, W / 2, 388);
+
+  // Level badge pill
+  ctx.fillStyle = info.isGrand ? "#FFC531" : "#FF8A1F";
+  roundRect(ctx, W / 2 - 330, 418, 660, 58, 29);
+  ctx.fill();
+  ctx.fillStyle = info.isGrand ? "#17233C" : "#FFFFFF";
+  ctx.font = '800 28px "Baloo 2", sans-serif';
+  ctx.fillText(info.levelLabel, W / 2, 456);
+
+  // Stats boxes: Points, Accuracy, Date
+  const stats = [
+    { lbl: "POINTS", val: String(info.points) },
+    { lbl: "ACCURACY", val: `${info.acc}%` },
+    { lbl: "DATE", val: info.date }
+  ];
+  stats.forEach((st, i) => {
+    const bx = 175 + i * 295;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = "#DCE3EE";
+    ctx.lineWidth = 3;
+    roundRect(ctx, bx, 506, 260, 96, 16);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#4A5873";
+    ctx.font = '800 18px "Nunito", sans-serif';
+    ctx.fillText(st.lbl, bx + 130, 538);
+    ctx.fillStyle = "#17233C";
+    ctx.font = '800 30px "Baloo 2", sans-serif';
+    ctx.fillText(st.val, bx + 130, 580);
+  });
+
+  // Teacher Signature (Great Vibes)
+  ctx.fillStyle = "#17233C";
+  ctx.font = '64px "Great Vibes", cursive';
+  ctx.fillText(TEACHER_NAME, W / 2, 698);
+
+  ctx.strokeStyle = "#17233C";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 190, 718); ctx.lineTo(W / 2 + 190, 718); ctx.stroke();
+
+  ctx.fillStyle = "#4A5873";
+  ctx.font = '800 20px "Nunito", sans-serif';
+  ctx.fillText(`Teacher: ${TEACHER_NAME} • Pursat High School`, W / 2, 748);
+
+  // Verification Code (NEVER prints student code!)
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#4A5873";
+  ctx.font = '700 18px "Nunito", sans-serif';
+  ctx.fillText(`Verify Code: ${info.certCode}`, W - 78, H - 68);
+
+  ctx.textAlign = "left";
+  ctx.fillText("A Journey Across Pursat", 78, H - 68);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/* ==========================================================================
+   HEADER CONTROLS (MUTE, VOICE SELECTOR, CHANGE STUDENT, BACK TO MAP)
+   ========================================================================== */
+function setupTopBar() {
+  const muteBtn = document.getElementById("muteBtn");
+  const updateMute = () => { muteBtn.textContent = soundMuted ? "🔇" : "🔊"; };
+  updateMute();
+  muteBtn.onclick = () => {
+    soundMuted = !soundMuted;
+    try { localStorage.setItem("pursat_sfx_muted", soundMuted ? "1" : "0"); } catch (e) {}
+    updateMute();
+    if (!soundMuted) sfxClick();
+  };
+
+  document.getElementById("voiceBtn").onclick = () => {
+    sfxClick();
+    if (TTS.noEnglishVoice || !TTS.voices.length) {
+      showInfoModal("Voice Settings / ការកំណត់សំឡេង",
+        "No English voice was found on this device. Please install or enable English Text-to-Speech in your phone settings.<br><span class='kh'>រកមិនឃើញសំឡេងអង់គ្លេសនៅលើទូរស័ព្ទនេះទេ។</span>");
+      return;
+    }
+    openModal(`
+      <h2 style="font-size:20px;">🗣️ English Voice / <span class="kh">ជ្រើសសំឡេងអាន</span></h2>
+      <select id="voiceSelect" class="field-select">
+        ${TTS.voices.map(v => `<option value="${escapeHtml(v.name)}" ${v.name === TTS.selectedName ? "selected" : ""}>${escapeHtml(v.name)} (${v.lang})</option>`).join("")}
+      </select>
+      <button class="btn btn-blue btn-sm" id="testVoiceBtn">🔊 Test Voice</button>
+      <button class="btn btn-primary btn-block" onclick="TTS.stop();closeModal();">Done / <span class="kh">រួចរាល់</span></button>
+    `);
+    const sel = document.getElementById("voiceSelect");
+    sel.onchange = () => TTS.setVoice(sel.value);
+    document.getElementById("testVoiceBtn").onclick = () => {
+      TTS.setVoice(sel.value);
+      TTS.speak("Hello! Welcome to Pursat High School. Let's learn Unit 7B together.", 0.9);
+    };
+  };
+
+  document.getElementById("changeStudentBtn").onclick = () => {
+    sfxClick();
+    openModal(`
+      <h2 style="font-size:20px;">Change Student? / <span class="kh">ប្តូរសិស្ស?</span></h2>
+      <p style="font-size:16px;margin:0;">Your progress is safely saved on this phone.<br><span class="kh" style="color:var(--ink-soft);">ការរៀនរបស់អ្នកត្រូវបានរក្សាទុកក្នុងទូរស័ព្ទនេះរួចហើយ។</span></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" id="confirmLogoutBtn">Change / <span class="kh">ប្តូរ</span></button>
+      </div>
+    `);
+    document.getElementById("confirmLogoutBtn").onclick = () => {
+      closeModal();
+      logoutStudent();
+    };
+  };
+
+  document.getElementById("backMapBtn").onclick = () => {
+    sfxClick();
+    if (session && (session.mode === "level" || session.mode === "test") && document.getElementById("playScreen").classList.contains("active")) {
+      openModal(`
+        <h2 style="font-size:20px;">Return to Map? / <span class="kh">ត្រឡប់ទៅផែនទី?</span></h2>
+        <p style="font-size:16px;margin:0;">This unfinished round will not be saved.<br><span class="kh" style="color:var(--ink-soft);">ជុំដែលមិនទាន់ចប់នេះនឹងមិនត្រូវបានរក្សាទុកទេ។</span></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button class="btn btn-outline" onclick="closeModal()">Stay</button>
+          <button class="btn btn-primary" id="confirmBackMap">Leave / <span class="kh">ចាកចេញ</span></button>
+        </div>
+      `);
+      document.getElementById("confirmBackMap").onclick = () => {
+        closeModal();
+        session = null;
+        renderMap();
+        showScreen("mapScreen");
+      };
+    } else {
+      renderMap();
+      showScreen("mapScreen");
+    }
+  };
+}
+
+/* ==========================================================================
+   INITIALIZATION & SAVED STUDENT RE-VERIFICATION
+   ========================================================================== */
+window.onload = async function () {
+  setupLoginUI();
+  setupTopBar();
+
+  const saved = loadSavedUser();
+  if (saved && saved.code && saved.className) {
+    completeLogin(saved);
+    // When the game opens with internet, verify the saved code again & log out if not found
+    if (navigator.onLine) {
+      const check = await login(saved.className, saved.code);
+      if (!currentUser || currentUser.code !== saved.code || currentUser.className !== saved.className) return;
+      if (check.ok && !check.found) {
+        logoutStudent("Your saved code is no longer active. Please log in again or ask your teacher.<br><span class='kh'>លេខកូដនេះមិនមានក្នុងបញ្ជីទៀតទេ។ សូមចូលម្តងទៀត ឬសួរគ្រូ។</span>");
+      } else if (check.ok && check.found && check.name && check.name !== saved.name) {
+        saved.name = check.name;
+        saveCurrentUser(saved);
+        fitHeaderName(saved.name);
+      }
+    }
+  }
+};
+</script>
+</body>
+</html>
