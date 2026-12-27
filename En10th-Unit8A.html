@@ -299,6 +299,9 @@
               <div class="code-slot h-12 sm:h-14 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center justify-center text-xl sm:text-2xl font-extrabold text-slate-900"></div>
             </div>
 
+            <label for="code-paste-input" class="block text-xs font-semibold text-slate-600 mb-1">Type or paste your 6-digit code here (Ctrl+V)</label>
+            <input id="code-paste-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-label="Six-digit student code, type or paste" placeholder="Click here to type or paste all 6 digits" class="w-full mb-3 px-4 py-3 rounded-xl border-2 border-sky-200 bg-white text-slate-900 font-bold tracking-widest focus:outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-100" />
+
             <!-- Interactive Numeric Keypad -->
             <div id="code-keypad" class="grid grid-cols-3 gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
               <button type="button" data-key="1" class="keypad-btn btn-3d py-3.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 font-extrabold text-lg text-slate-800 shadow-[0_3px_0_0_#cbd5e1]">1</button>
@@ -621,7 +624,7 @@
         🏫 Pursat High School (New Generation School Program) • Unit 8A: Leisure Activities
       </div>
       <div>
-        Designed by <span class="font-extrabold text-indigo-700">OEM LIHUONG</span>
+        Designed for Students by Teacher <span class="font-extrabold text-indigo-700">OEM LIHUONG</span>
       </div>
     </div>
   </footer>
@@ -1832,7 +1835,7 @@
           return { ok: false, blocked: false, message: 'No response from authentication server.' };
         }
 
-        if (isBlockedAttemptResponse(lastRes) && !parseResponseSuccess(lastRes)) {
+        if (isBlockedAttemptResponse(lastRes)) {
           return {
             ok: false,
             blocked: true,
@@ -1920,7 +1923,7 @@
           return { ok: false, message: 'No response from server while saving result.' };
         }
 
-        const succeeded = parseResponseSuccess(lastRes) || lastRes.duplicate === true;
+        const succeeded = lastRes.saved !== false && (lastRes.ok === true || lastRes.duplicate === true);
         if (!succeeded) {
           console.warn('[Unit 8A Sync] Save rejected by server:', lastRes);
         }
@@ -1987,6 +1990,7 @@
       };
 
       const coreResult = {
+        id: submissionId, // Required by the existing Code.gs save_() endpoint
         submissionId,
         attemptId: currentStudent.attemptId,
         ...studentObj,
@@ -3769,6 +3773,9 @@
               : 'code-slot h-12 sm:h-14 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center justify-center text-xl sm:text-2xl font-extrabold text-slate-400';
         });
 
+        const codeInput = document.getElementById('code-paste-input');
+        if (codeInput.value !== enteredCode) codeInput.value = enteredCode;
+        codeInput.disabled = isSubmitting;
         document.getElementById('code-digit-counter').textContent = `${enteredCode.length} / 6 digits`;
 
         const submitBtn = document.getElementById('btn-verify-login');
@@ -3880,6 +3887,29 @@
           btn.addEventListener('click', () => handleKey(btn.getAttribute('data-key')));
         });
 
+        const codeInput = document.getElementById('code-paste-input');
+        const normalizeDigits = value => String(value || '').replace(/[០-៩]/g, d => String('០១២៣៤៥៦៧៨៩'.indexOf(d))).replace(/[^0-9]/g, '').slice(0, 6);
+        codeInput.addEventListener('input', () => {
+          if (isSubmitting) return;
+          enteredCode = normalizeDigits(codeInput.value);
+          showLoginMessage('');
+          renderLoginControls();
+        });
+        codeInput.addEventListener('paste', e => {
+          if (isSubmitting) return;
+          const pasted = e.clipboardData && e.clipboardData.getData('text');
+          if (pasted) {
+            e.preventDefault();
+            enteredCode = normalizeDigits(pasted);
+            showLoginMessage('');
+            renderLoginControls();
+          }
+        });
+        document.getElementById('code-slots').addEventListener('click', () => codeInput.focus());
+        document.getElementById('code-slots').setAttribute('title', 'Click to type or paste your code');
+        document.getElementById('code-slots').style.cursor = 'text';
+        document.querySelectorAll('#code-slots .code-slot').forEach(slot => slot.style.cursor = 'text');
+
         document.getElementById('student-login-form').addEventListener('submit', (e) => {
           e.preventDefault();
           submitLogin();
@@ -3891,6 +3921,8 @@
           const anyModalOpen = ['modal-certificate', 'modal-voice', 'modal-pronunciation', 'modal-confirm']
             .some(id => !document.getElementById(id).classList.contains('hidden'));
           if (!loginVisible || anyModalOpen || isSubmitting) return;
+          if (e.target === codeInput || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
 
           if (/^\d$/.test(e.key)) {
             e.preventDefault();
