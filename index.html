@@ -748,24 +748,23 @@ async function post(data) {
     headers: { "Content-Type": "text/plain;charset=utf-8" }, // keep text/plain: application/json fails
     body: JSON.stringify(data)
   });
-  return res.json();
+  const raw = await res.text();
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${raw.slice(0, 100)}`);
+  try { return JSON.parse(raw); }
+  catch (e) { throw new Error("Google Apps Script returned HTML instead of JSON. Check Web App access (Anyone), deployment and /exec URL."); }
 }
 
 // Gives {ok, found, name, className}. ok:false means no internet or the server is busy.
 async function login(className, code) {
-  for (let i = 0; i < 3; i++) {
-    try {
-      const data = await post({ action: "login", className, code });
-      if (data.ok) return data;
-    } catch (e) {}
-    await new Promise(r => setTimeout(r, 2000 + Math.random() * 2000));
-  }
-  return { ok: false };
+  // One admission per unit: never retry a login POST automatically.
+  // A successful server admission immediately consumes the student's chance.
+  try { return await post({ action: "login", className, code, topic: TOPIC_NAME }); }
+  catch (e) { console.error("Login API error:", e); return { ok: false, error: String(e.message || e) }; }
 }
 
 function sendResult(record) {
   const id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
-  queue.push({ id, ...record });
+  queue.push({ id, ...record, attemptId: currentUser?.attemptId || "" });
   saveQueue();
   flushQueue();
 }
@@ -778,7 +777,7 @@ async function flushQueue() {
     while (queue.length) {
       const data = await post(queue[0]);
       if (!data.ok) break;
-      if (data.saved === false) refused = true; // rejected or unauthorized submission
+      if (data.saved === false) refused = true; // code no longer on the list
       queue.shift();
       saveQueue();
     }
@@ -1452,7 +1451,12 @@ async function handleLoginSubmit() {
   btn.disabled = false;
 
   if (!res.ok) {
-    setLoginMsg("Connect to the internet and try again.<br><span class='kh'>សូមភ្ជាប់អ៊ីនធឺណិត រួចសាកល្បងម្តងទៀត។</span>", "err");
+    setLoginMsg("Google Sheets connection error: " + escapeHtml(res.error || "Unable to reach Apps Script") +
+      "<br>Please ask your teacher to check the Web App deployment and URL.", "err");
+    return;
+  }
+  if (res.blocked) {
+    setLoginMsg("This student has already entered Unit 7B. Please ask your teacher for a second chance.<br><span class='kh'>សិស្សនេះបានចូលមេរៀននេះរួចហើយ។ សូមស្នើសុំគ្រូដើម្បីទទួលបានឱកាសម្តងទៀត។</span>", "err");
     return;
   }
   if (!res.found) {
@@ -1485,14 +1489,14 @@ async function handleLoginSubmit() {
   document.getElementById("confirmNoBtn").onclick = () => { closeModal(); codeInp.focus(); };
   document.getElementById("confirmYesBtn").onclick = () => {
     closeModal();
-    completeLogin({ code, className: confirmedClass, name: confirmedName });
+    completeLogin({ code, className: confirmedClass, name: confirmedName, attemptId: res.attemptId });
   };
 }
 
 function completeLogin(user) {
   currentUser = user;
-  saveCurrentUser(user);
-  progress = loadProgress(user);
+  saveCurrentUser(null); // Do not auto-admit on a later visit.
+  progress = defaultProgress(); // A teacher-approved second attempt starts fresh locally.
   fitHeaderName(user.name);
   document.getElementById("hdrClass").textContent = user.className;
   renderMap();
@@ -2628,7 +2632,7 @@ function renderTestSummary(which) {
           ${pre.score}/50 → ${data.score}/50 (${sign}${diff} pts)
         </div>
         <div class="kh" style="font-size:14px;color:var(--ink-soft);">
-          ${diff > 0 ? "កូននេះពូកែមេះ ស៊ូស៊ូ😍!" : "ពូកែណាស់ សូមអបអរសាទរ😘!"}
+          ${diff > 0 ? "អស្ចារ្យណាស់! អ្នកមានការរីកចម្រើនយ៉ាងច្បាស់!" : "ល្អណាស់ដែលបានបញ្ចប់ដំណើរសិក្សានេះ!"}
         </div>
       </div>`;
   }
@@ -2650,7 +2654,7 @@ function renderTestSummary(which) {
         ${data.score} / 50 pts
       </div>
       <div class="kh" style="font-size:15px;color:var(--ink-soft);">
-        ${isPre ? "ឥឡូវអ្នកអាចចាប់ផ្តើម Level 1 នៅចម្ការក្រូចពោធិ៍សាត់!" : "អាចបន្តទៅរកវិញ្ញាបនបត្រ Grand Mastery ហើយ!"}
+        ${isPre ? "ឥឡូវអ្នកអាចចាប់ផ្តើម Level 1 នៅចម្ការក្រូចពោធិ៍សាត់!" : "អ្នកបានដោះសោវិញ្ញាបនបត្រ Grand Mastery ហើយ!"}
       </div>
     </div>
 
@@ -3026,26 +3030,11 @@ function setupTopBar() {
 /* ==========================================================================
    INITIALIZATION & SAVED STUDENT RE-VERIFICATION
    ========================================================================== */
-window.onload = async function () {
+window.onload = function () {
   setupLoginUI();
   setupTopBar();
-
-  const saved = loadSavedUser();
-  if (saved && saved.code && saved.className) {
-    completeLogin(saved);
-    // When the game opens with internet, verify the saved code again & log out if not found
-    if (navigator.onLine) {
-      const check = await login(saved.className, saved.code);
-      if (!currentUser || currentUser.code !== saved.code || currentUser.className !== saved.className) return;
-      if (check.ok && !check.found) {
-        logoutStudent("Your saved code is no longer active. Please log in again or ask your teacher.<br><span class='kh'>លេខកូដនេះមិនមានក្នុងបញ្ជីទៀតទេ។ សូមចូលម្តងទៀត ឬសួរគ្រូ។</span>");
-      } else if (check.ok && check.found && check.name && check.name !== saved.name) {
-        saved.name = check.name;
-        saveCurrentUser(saved);
-        fitHeaderName(saved.name);
-      }
-    }
-  }
+  // Always require server admission. Cached student data must never bypass the lock.
+  saveCurrentUser(null);
 };
 </script>
 </body>
