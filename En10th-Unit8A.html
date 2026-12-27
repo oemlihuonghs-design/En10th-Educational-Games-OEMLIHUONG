@@ -1749,7 +1749,7 @@
 
       async function postToGas(payload) {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 18000);
+        const timeoutId = setTimeout(() => controller.abort(), 60000);
         try {
           const response = await fetch(APP_CONFIG.gasWebAppUrl, {
             method: 'POST',
@@ -1772,7 +1772,7 @@
         } catch (err) {
           clearTimeout(timeoutId);
           if (err.name === 'AbortError') {
-            throw new Error('Server connection timed out. Please check your internet and retry.');
+            throw new Error('Google Apps Script did not respond within 60 seconds. Do not repeatedly log in: ask your teacher to check Apps Script Executions and Attempts before retrying.');
           }
           throw err;
         }
