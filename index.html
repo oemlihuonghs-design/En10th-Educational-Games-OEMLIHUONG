@@ -733,7 +733,7 @@ button, input, select { font-family: inherit; font-size: inherit; }
    Paste your Google Apps Script Web App /exec URL in SHEET_URL below.
    ========================================================================== */
 // --- START SENDING CODE ---
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbwaVcsmKrVpi4sX3i7NOnS48RsGDMfdlAue-cyWss7dNaByOIL9_dyGtAXrCRaCYoyv/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbw0O81Go8zg4IOCGGK1Xh1-Td15T985Q8PRC8XhpYVtZu926pScGd5DvdMtgl7oGb9N/exec";
 const QUEUE_KEY = "unsentResults";
 let queue = [], sending = false;
 try { queue = JSON.parse(localStorage.getItem(QUEUE_KEY)) || []; } catch (e) {}
@@ -778,7 +778,7 @@ async function flushQueue() {
     while (queue.length) {
       const data = await post(queue[0]);
       if (!data.ok) break;
-      if (data.saved === false) refused = true; // code no longer on the list
+      if (data.saved === false) refused = true; // rejected or unauthorized submission
       queue.shift();
       saveQueue();
     }
@@ -2628,7 +2628,7 @@ function renderTestSummary(which) {
           ${pre.score}/50 → ${data.score}/50 (${sign}${diff} pts)
         </div>
         <div class="kh" style="font-size:14px;color:var(--ink-soft);">
-          ${diff > 0 ? "អស្ចារ្យណាស់! អ្នកមានការរីកចម្រើនយ៉ាងច្បាស់!" : "ល្អណាស់ដែលបានបញ្ចប់ដំណើរសិក្សានេះ!"}
+          ${diff > 0 ? "កូននេះពូកែមេះ ស៊ូស៊ូ😍!" : "ពូកែណាស់ សូមអបអរសាទរ😘!"}
         </div>
       </div>`;
   }
@@ -2650,7 +2650,7 @@ function renderTestSummary(which) {
         ${data.score} / 50 pts
       </div>
       <div class="kh" style="font-size:15px;color:var(--ink-soft);">
-        ${isPre ? "ឥឡូវអ្នកអាចចាប់ផ្តើម Level 1 នៅចម្ការក្រូចពោធិ៍សាត់!" : "អ្នកបានដោះសោវិញ្ញាបនបត្រ Grand Mastery ហើយ!"}
+        ${isPre ? "ឥឡូវអ្នកអាចចាប់ផ្តើម Level 1 នៅចម្ការក្រូចពោធិ៍សាត់!" : "អាចបន្តទៅរកវិញ្ញាបនបត្រ Grand Mastery ហើយ!"}
       </div>
     </div>
 
@@ -2771,7 +2771,7 @@ function renderCertificateScreen(info) {
     <div class="card" style="display:flex;flex-direction:column;gap:10px;">
       <div style="font-weight:800;font-size:16px;">Certificate Preview / <span class="kh">វិញ្ញាបនបត្រ</span></div>
       <div class="cert-preview-wrap">
-        <canvas id="certCanvas" width="1024" height="1536" aria-label="Personalized portrait achievement certificate"></canvas>
+        <canvas id="certCanvas" width="1200" height="850"></canvas>
       </div>
       <button class="btn btn-green btn-block" id="downloadCertBtn">
         ⬇️ Download PNG / <span class="kh">ទាញយកវិញ្ញាបនបត្រ</span>
@@ -2783,13 +2783,9 @@ function renderCertificateScreen(info) {
   `;
 
   showScreen("summaryScreen");
-  const certificateReady = drawCertificateCanvas(document.getElementById("certCanvas"), info);
+  drawCertificateCanvas(document.getElementById("certCanvas"), info);
 
-  document.getElementById("downloadCertBtn").onclick = async () => {
-    if (!await certificateReady) {
-      showInfoModal("Certificate template missing", "Upload certificate-template.png next to index.html on GitHub, then refresh the game.");
-      return;
-    }
+  document.getElementById("downloadCertBtn").onclick = () => {
     sfxClick();
     try {
       const canvas = document.getElementById("certCanvas");
@@ -2810,97 +2806,136 @@ function renderCertificateScreen(info) {
   };
 }
 
-// The portrait image is an editable blank version of the teacher's own template.
-// Keep certificate-template.png beside index.html in the GitHub repository.
-const CERTIFICATE_TEMPLATE_URL = "certificate-template.png";
-const ACADEMIC_YEAR = "2026-2027";
-const UNIT7B_OBJECTIVES = {
-  1: "Recognizing transport and frequency vocabulary",
-  2: "Building accurate Present Simple sentences",
-  3: "Correcting grammar and frequency expressions",
-  4: "Applying transport, time and frequency language",
-  5: "Understanding spoken daily routines and transport",
-  6: "Reading about routines and transport with understanding"
-};
-function certificateObjective(info) {
-  if (info.isGrand) return "Mastering transport, daily routines and adverbs of frequency";
-  const match = String(info.levelLabel || "").match(/Level (\d+)/i);
-  return match ? (UNIT7B_OBJECTIVES[Number(match[1])] || "Learning Unit 7B English skills") : "Learning Unit 7B English skills";
-}
-function drawFittedCertificateText(ctx, text, y, maxWidth, maxSize, fontFamily, color, minSize = 20) {
-  let size = maxSize;
-  while (size > minSize) {
-    ctx.font = `700 ${size}px ${fontFamily}`;
-    if (ctx.measureText(text).width <= maxWidth) break;
-    size -= 1;
-  }
-  ctx.fillStyle = color;
-  ctx.textAlign = "center";
-  ctx.fillText(text, 512, y, maxWidth);
-}
 async function drawCertificateCanvas(canvas, info) {
-  const ctx = canvas.getContext("2d");
-  const downloadBtn = document.getElementById("downloadCertBtn");
-  if (downloadBtn) downloadBtn.disabled = true;
+  // Wait for Google Fonts (especially Great Vibes signature & Kantumruy Pro Khmer!)
   try {
-    const img = new Image();
-    img.src = CERTIFICATE_TEMPLATE_URL;
-    await new Promise((resolve, reject) => {
-      if (img.complete && img.naturalWidth) return resolve();
-      img.onload = resolve;
-      img.onerror = () => reject(new Error("Certificate template image missing"));
-    });
-    canvas.width = 1024;
-    canvas.height = 1536;
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+    await Promise.all([
+      document.fonts.load('64px "Great Vibes"'),
+      document.fonts.load('800 44px "Baloo 2"'),
+      document.fonts.load('700 44px "Kantumruy Pro"'),
+      document.fonts.load('700 28px "Nunito"'),
+      document.fonts.ready
+    ]);
+  } catch (e) {}
 
-    const white = "#FFFFFF";
-    const gold = "#FFE6A0";
-    const name = String(currentUser?.name || "Student");
-    const klass = String(currentUser?.className || "");
-    const unit = TOPIC_NAME; // Unit 7B: Transport & Adverbs of Frequency
-    const objective = certificateObjective(info);
-    const accuracy = Number.isFinite(Number(info.acc)) ? Math.max(0, Math.min(100, Math.round(Number(info.acc)))) : 0;
-    const certCode = String(info.certCode || "");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
 
-    // Centered name and class on the original template's ruled name field.
-    drawFittedCertificateText(ctx, name, 959, 760, 69, '"Great Vibes", "Kantumruy Pro", cursive', white, 32);
-    drawFittedCertificateText(ctx, `Classroom: ${klass}`, 1034, 650, 24, '"Nunito", "Kantumruy Pro", sans-serif', white);
+  // Background marble cream
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, info.isGrand ? "#FFFDF2" : "#F8FAFD");
+  grad.addColorStop(1, info.isGrand ? "#FFF4D6" : "#EDF6F0");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
 
-    // Unit and achievement text sit above the original signature/date footer.
-    const lines = [
-      "In recognition of successfully completing",
-      info.isGrand ? "UNIT 7B GRAND MASTERY" : info.levelLabel,
-      unit,
-      objective,
-      `Overall Accuracy: ${accuracy}%`,
-      `Academic Year: ${ACADEMIC_YEAR}`,
-      `Verification Code: ${certCode}`
-    ];
-    const ys = [1100, 1134, 1168, 1202, 1236, 1270, 1304];
-    lines.forEach((line, i) => drawFittedCertificateText(
-      ctx, line, ys[i], 780, i === 1 ? 26 : 23,
-      '"Nunito", "Kantumruy Pro", sans-serif', i === 1 ? gold : white, 17
-    ));
-    drawFittedCertificateText(ctx, `Issued: ${info.date || todayStr()}`, 1406, 300, 22,
-      '"Nunito", sans-serif', white, 16);
-  } catch (err) {
-    console.error(err);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#071b3d";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#fff";
-    ctx.textAlign = "center";
-    ctx.font = "24px sans-serif";
-    ctx.fillText("Certificate template unavailable.", 512, 730);
-    ctx.fillText("Upload certificate-template.png to GitHub.", 512, 770);
-    return false;
-  } finally {
-    if (downloadBtn) downloadBtn.disabled = false;
+  // Outer & Inner decorative borders
+  ctx.strokeStyle = info.isGrand ? "#D19A08" : "#1B6CA8";
+  ctx.lineWidth = 14;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+
+  ctx.strokeStyle = "#FF8A1F";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(44, 44, W - 88, H - 88);
+
+  // Decorative corner oranges
+  const drawOrangeCorner = (cx, cy) => {
+    ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+    ctx.fillStyle = "#FF8A1F"; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + 9, cy - 18, 10, 5, -0.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#2E8B57"; ctx.fill();
+  };
+  drawOrangeCorner(82, 82); drawOrangeCorner(W - 82, 82);
+  drawOrangeCorner(82, H - 82); drawOrangeCorner(W - 82, H - 82);
+
+  // School Header
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#1B6CA8";
+  ctx.font = '800 28px "Baloo 2", sans-serif';
+  ctx.fillText("PURSAT HIGH SCHOOL • NEW GENERATION SCHOOL PROGRAM", W / 2, 118);
+
+  // Certificate Title
+  ctx.fillStyle = info.isGrand ? "#B88000" : "#2E8B57";
+  ctx.font = '800 54px "Baloo 2", sans-serif';
+  ctx.fillText(info.isGrand ? "GRAND MASTERY CERTIFICATE" : "CERTIFICATE OF ACHIEVEMENT", W / 2, 186);
+
+  // Subtitle
+  ctx.fillStyle = "#4A5873";
+  ctx.font = '700 22px "Nunito", sans-serif';
+  ctx.fillText("THIS PROUDLY CERTIFIES THAT", W / 2, 238);
+
+  // Student Name — Khmer font supported & auto-shrunk to ALWAYS fit on ONE line!
+  const sName = String(currentUser.name || "Student");
+  let nameSize = 54;
+  while (nameSize > 20) {
+    ctx.font = `700 ${nameSize}px "Kantumruy Pro", "Khmer OS", "Nunito", sans-serif`;
+    if (ctx.measureText(sName).width <= W - 220) break;
+    nameSize -= 2;
   }
-  return true;
+  ctx.fillStyle = "#17233C";
+  ctx.fillText(sName, W / 2, 316);
+
+  // Underline under name
+  ctx.strokeStyle = "#FFC531";
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(240, 338); ctx.lineTo(W - 240, 338); ctx.stroke();
+
+  // Classroom & Topic
+  ctx.fillStyle = "#1B6CA8";
+  ctx.font = '800 26px "Nunito", sans-serif';
+  ctx.fillText(`Class: ${currentUser.className}   •   ${TOPIC_NAME}`, W / 2, 388);
+
+  // Level badge pill
+  ctx.fillStyle = info.isGrand ? "#FFC531" : "#FF8A1F";
+  roundRect(ctx, W / 2 - 330, 418, 660, 58, 29);
+  ctx.fill();
+  ctx.fillStyle = info.isGrand ? "#17233C" : "#FFFFFF";
+  ctx.font = '800 28px "Baloo 2", sans-serif';
+  ctx.fillText(info.levelLabel, W / 2, 456);
+
+  // Stats boxes: Points, Accuracy, Date
+  const stats = [
+    { lbl: "POINTS", val: String(info.points) },
+    { lbl: "ACCURACY", val: `${info.acc}%` },
+    { lbl: "DATE", val: info.date }
+  ];
+  stats.forEach((st, i) => {
+    const bx = 175 + i * 295;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = "#DCE3EE";
+    ctx.lineWidth = 3;
+    roundRect(ctx, bx, 506, 260, 96, 16);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#4A5873";
+    ctx.font = '800 18px "Nunito", sans-serif';
+    ctx.fillText(st.lbl, bx + 130, 538);
+    ctx.fillStyle = "#17233C";
+    ctx.font = '800 30px "Baloo 2", sans-serif';
+    ctx.fillText(st.val, bx + 130, 580);
+  });
+
+  // Teacher Signature (Great Vibes)
+  ctx.fillStyle = "#17233C";
+  ctx.font = '64px "Great Vibes", cursive';
+  ctx.fillText(TEACHER_NAME, W / 2, 698);
+
+  ctx.strokeStyle = "#17233C";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 190, 718); ctx.lineTo(W / 2 + 190, 718); ctx.stroke();
+
+  ctx.fillStyle = "#4A5873";
+  ctx.font = '800 20px "Nunito", sans-serif';
+  ctx.fillText(`Teacher: ${TEACHER_NAME} • Pursat High School`, W / 2, 748);
+
+  // Verification Code (NEVER prints student code!)
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#4A5873";
+  ctx.font = '700 18px "Nunito", sans-serif';
+  ctx.fillText(`Verify Code: ${info.certCode}`, W - 78, H - 68);
+
+  ctx.textAlign = "left";
+  ctx.fillText("A Journey Across Pursat", 78, H - 68);
 }
+
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
